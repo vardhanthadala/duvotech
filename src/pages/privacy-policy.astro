@@ -1,0 +1,49 @@
+---
+import Base from "@/layouts/Base.astro";
+import CallToAction from "@/components/partials/CallToAction.astro";
+import { privacyData } from "@/data/siteData";
+---
+
+<Base title="Privacy Policy" description={privacyData.intro}>
+  <section class="section bg-light">
+    <div class="container">
+      <div class="max-w-3xl mx-auto text-center">
+        <h1 class="pb-4" data-aos="fade-up-sm">{privacyData.title}</h1>
+        <p class="pb-8" data-aos="fade-up-sm" data-aos-delay="100">
+          {privacyData.intro}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pb-0">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="lg:col-8">
+          <article>
+            <div class="content" data-aos="fade-up-sm" data-aos-delay="200">
+              {
+                privacyData.sections.map((sec) => (
+                  <>
+                    <h4>{sec.heading}</h4>
+                    <p>{sec.body}</p>
+                  </>
+                ))
+              }
+              <p>
+                If you have any questions or concerns regarding this Privacy Policy,
+                please contact our team at{" "}
+                <a href={`mailto:${privacyData.supportEmail}`}>
+                  {privacyData.supportEmail}
+                </a>
+              </p>
+              <p>{privacyData.closingNote}</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CallToAction />
+</Base>

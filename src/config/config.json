@@ -1,0 +1,28 @@
+{
+  "site": {
+    "title": "DuvoTek - Software Security & Cyber Resilience",
+    "base_url": "https://duvotek.com",
+    "favicon": "/images/favicon.svg",
+    "logo": "/images/logo.png",
+    "logo_width": "125",
+    "logo_height": "38",
+    "logo_text": "DuvoTek"
+  },
+  "settings": {
+    "sticky_header": false
+  },
+  "params": {
+    "contact_form_action": "#",
+    "copyright": "All rights reserved"
+  },
+  "navigation_button": {
+    "enable": true,
+    "label": "Get Started",
+    "link": "/contact"
+  },
+  "metadata": {
+    "meta_author": "DuvoTek",
+    "meta_image": "/images/og-image.png",
+    "meta_description": "Enterprise software security audits, developer security training, and tailored AppSec consulting by DuvoTek."
+  }
+}

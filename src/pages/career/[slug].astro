@@ -1,0 +1,257 @@
+---
+import Base from "@/layouts/Base.astro";
+import CallToAction from "@/components/partials/CallToAction.astro";
+import { careerData, type CareerOpening } from "@/data/siteData";
+
+export function getStaticPaths() {
+  return careerData.openings.map((job) => ({
+    params: { slug: job.slug },
+    props: { job },
+  }));
+}
+
+interface Props {
+  job: CareerOpening;
+}
+
+const { job } = Astro.props;
+const relatedJobs = careerData.openings.slice(0, 3);
+---
+
+<Base title={`${job.title} - Career Details`} description={job.intro}>
+  <!-- Hero -->
+  <section class="section bg-light">
+    <div class="container">
+      <div class="max-w-2xl mx-auto text-center">
+        <div class="pb-6">
+          <div class="container text-center">
+            <h1 class="h2" data-aos="fade-up-sm" data-aos-delay="100">
+              {job.title}
+            </h1>
+            <ul
+              class="mt-4 flex justify-center flex-wrap"
+              data-aos="fade-up-sm"
+              data-aos-delay="200"
+            >
+              <li class="mx-1 capitalize text-text-light">{job.type}</li>
+              <li class="mx-1 capitalize text-text-light flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-text-dark inline-block" />
+                {job.location}
+              </li>
+              <li class="mx-1 capitalize text-text-light flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-text-dark inline-block" />
+                {job.vacancies}
+              </li>
+              <li class="mx-1 capitalize text-text-light flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-text-dark inline-block" />
+                {job.salary}
+              </li>
+            </ul>
+          </div>
+        </div>
+        <a href="#apply-form" class="btn btn-primary">Apply Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Job Description -->
+  <section class="section">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="lg:col-8">
+          <article>
+            <div class="content">
+              <p>{job.intro}</p>
+
+              <h4>Responsibilities:</h4>
+              <ul>
+                {job.responsibilities.map((item) => <li>{item}</li>)}
+              </ul>
+
+              <h4>Requirements:</h4>
+              <ul>
+                {job.requirements.map((item) => <li>{item}</li>)}
+              </ul>
+
+              <h4>What We Offer:</h4>
+              <ul>
+                {job.offers.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Application Form -->
+  <section id="apply-form" class="section bg-[#f9fcff]">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="lg:col-8">
+          <form id="career-apply-form" action="#" method="POST">
+            <div class="sm:flex justify-between gap-10">
+              <div class="mb-6 w-full">
+                <label for="name" class="form-label">Full Name</label>
+                <input
+                  id="name"
+                  name="name"
+                  class="form-input w-full"
+                  placeholder="John Doe"
+                  type="text"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+
+              <div class="mb-6 w-full">
+                <label for="mobileNumber" class="form-label">
+                  Mobile Number
+                </label>
+                <input
+                  id="mobileNumber"
+                  name="mobileNumber"
+                  class="form-input w-full"
+                  placeholder="Phone Number"
+                  type="tel"
+                  autocomplete="tel"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="sm:flex justify-between gap-10">
+              <div class="mb-6 w-full">
+                <label for="email" class="form-label">Email Address</label>
+                <input
+                  id="email"
+                  name="email"
+                  class="form-input w-full"
+                  placeholder="john.doe@email.com"
+                  type="email"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+
+              <div class="mb-6 w-full">
+                <label for="portfolio" class="form-label">Portfolio</label>
+                <input
+                  id="portfolio"
+                  name="portfolio"
+                  class="form-input w-full"
+                  placeholder="https://duvotek.com"
+                  type="text"
+                  autocomplete="url"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="mb-6">
+              <label for="cv" class="form-label w-full">Upload CV</label>
+              <input
+                type="text"
+                id="cv"
+                name="cv"
+                class="form-input w-full"
+                placeholder="Link to Resume / CV"
+                required
+              />
+            </div>
+
+            <div class="mb-6">
+              <label for="message" class="form-label">Cover Letter</label>
+              <textarea
+                id="message"
+                name="message"
+                class="form-input"
+                placeholder="Message goes here..."
+                rows="3"
+              />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit Now</button>
+
+            <p
+              id="career-apply-status"
+              class="hidden mt-4 text-sm font-medium text-secondary"
+              role="status"
+            >
+              Application submitted! Our hiring team at DuvoTek will reach out soon.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Positions -->
+  <section class="pb-0 mx-5 section">
+    <div class="container">
+      <div class="mb-10 xl:mb-14">
+        <h2
+          class="pb-4 text-4xl text-center"
+          data-aos="fade-up-sm"
+          data-aos-delay="100"
+        >
+          See Related Positions
+        </h2>
+      </div>
+
+      <div class="row justify-center">
+        <div class="lg:col-10">
+          {
+            relatedJobs.map((item, idx) => (
+              <div class="flex flex-col gap-5 not-last:mb-5">
+                <div
+                  class="row lg:gx-4 items-center border border-border sm:px-4 py-3 rounded-lg"
+                  data-aos="fade-up-sm"
+                  data-aos-delay={200 + idx * 100}
+                >
+                  <div class="md:col-6">
+                    <div class="flex items-center gap-5">
+                      <div class="bg-secondary/15 w-10 h-10 rounded-full flex justify-center items-center shrink-0">
+                        <p class="text-secondary font-bold text-lg">
+                          {idx + 1}
+                        </p>
+                      </div>
+                      <p class="font-semibold">{item.title}</p>
+                    </div>
+                  </div>
+                  <div class="md:col-6">
+                    <div class="flex justify-between items-center pt-3 lg:pt-0">
+                      <p class="text-text-light">{item.type}</p>
+                      <p class="text-text-light">{item.location}</p>
+                      <a
+                        href={`/career/${item.slug}`}
+                        class="btn border border-secondary text-secondary hover:opacity-80"
+                      >
+                        Apply Now
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CallToAction />
+</Base>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const form = document.getElementById("career-apply-form") as HTMLFormElement | null;
+    const status = document.getElementById("career-apply-status");
+    if (!form || !status) return;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      status.classList.remove("hidden");
+      form.reset();
+    });
+  });
+</script>

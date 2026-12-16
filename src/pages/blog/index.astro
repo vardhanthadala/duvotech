@@ -1,0 +1,44 @@
+---
+import Base from "@/layouts/Base.astro";
+import BlogCard from "@/components/partials/BlogCard.astro";
+import CallToAction from "@/components/partials/CallToAction.astro";
+import { markdownify } from "@/lib/utils/textConverter";
+import { blogPosts } from "@/data/siteData";
+---
+
+<Base
+  title="Blog"
+  description="Explore DuvoTek's latest articles, whitepapers, and thought leadership on software security."
+>
+  <section class="section bg-light">
+    <div class="container">
+      <div class="max-w-2xl mx-auto text-center">
+        <h1
+          class="pb-4"
+          data-aos="fade-up-sm"
+          set:html={markdownify(
+            "Explore our latest articles <br> **about tech industries**"
+          )}
+        />
+        <p class="pb-8" data-aos="fade-up-sm" data-aos-delay="100">
+          Explore our latest articles, whitepapers, and thought leadership content, unlocking <br />
+          valuable insights and best practices to fortify your digital assets.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pb-0">
+    <div class="container">
+      <div class="row g-4">
+        {
+          blogPosts.map((post, idx) => (
+            <BlogCard post={post} delay={(idx % 3) * 100} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CallToAction />
+</Base>

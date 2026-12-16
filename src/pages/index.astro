@@ -1,0 +1,411 @@
+---
+import { Image } from "astro:assets";
+import Base from "@/layouts/Base.astro";
+import Globe from "@/components/functional/Globe";
+import DynamicIcon from "@/components/functional/DynamicIcon";
+import ServiceIcon from "@/components/partials/ServiceIcon.astro";
+import Testimonial from "@/components/partials/Testimonial.astro";
+import BlogCard from "@/components/partials/BlogCard.astro";
+import CallToAction from "@/components/partials/CallToAction.astro";
+
+import globeSvg from "@/assets/images/globe.svg";
+import { markdownify } from "@/lib/utils/textConverter";
+import {
+  blogPosts,
+  clientLogos,
+  homeData,
+  testimonialsData,
+} from "@/data/siteData";
+
+import "swiper/css";
+
+const { banner, servicesPreview, features, aboutSplit, blogSection } = homeData;
+const marqueeLogos = [...clientLogos, ...clientLogos];
+---
+
+<Base>
+  <!-- Hero Section -->
+  <section class="section pt-18.75 pb-0 bg-light overflow-hidden">
+    <div class="container relative">
+      <div class="justify-center row gy-3">
+        <div class="lg:col-8">
+          <h1
+            class="text-center"
+            data-aos="fade-up-sm"
+            data-aos-delay="50"
+            set:html={markdownify(banner.title)}
+          />
+        </div>
+        <div class="lg:col-6">
+          <p
+            class="pb-8 text-center"
+            data-aos="fade-up-sm"
+            data-aos-delay="100"
+            set:html={markdownify(banner.content)}
+          />
+        </div>
+        {
+          banner.button.enable && (
+            <div
+              class="inline-block text-center"
+              data-aos="fade-up-sm"
+              data-aos-delay="150"
+            >
+              <a class="btn btn-primary" href={banner.button.link}>
+                {banner.button.label}
+              </a>
+            </div>
+          )
+        }
+      </div>
+
+      <!-- 3D Globe & Concentric Rings -->
+      <div
+        class="relative max-w-[800px] mx-auto mt-[-150px] md:mt-[-300px] translate-y-1/2"
+      >
+        <Image
+          src={globeSvg}
+          alt="DuvoTek Global Network"
+          width={500}
+          height={500}
+          class="w-full globe-rounds"
+        />
+        <Globe client:only="react" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Client Logo Marquee -->
+  <section class="relative pb-0 overflow-hidden section">
+    <div class="swiper clientlogo-slider">
+      <div class="swiper-wrapper">
+        {
+          marqueeLogos.map((logo) => (
+            <div class="swiper-slide" data-aos="fade-left-sm">
+              <Image
+                src={logo.src}
+                alt={logo.alt}
+                class="w-auto h-8"
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Services 3-Card Grid -->
+  <section class="pb-0 section">
+    <div class="container">
+      <h2
+        class="pb-8"
+        data-aos="fade-right-sm"
+        set:html={markdownify(servicesPreview.title)}
+      />
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          servicesPreview.items.map((service, idx) => (
+            <div
+              class="p-8 border border-border rounded-xl"
+              data-aos="fade-right-sm"
+              data-aos-delay={idx * 100}
+            >
+              <ServiceIcon
+                name={service.icon}
+                class="w-16 h-16 mb-10 lg:mb-24"
+              />
+              <h3 class="mb-4 text-2xl">{service.title}</h3>
+              <p class="mb-4">{service.description}</p>
+              <a
+                href={service.link}
+                class="flex items-center gap-1 transition duration-300 text-secondary hover:opacity-80"
+              >
+                Learn More <span class="sr-only">Details</span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M5 12l14 0" />
+                  <path d="M13 18l6 -6" />
+                  <path d="M13 6l6 6" />
+                </svg>
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Feature Showcase / Tabs -->
+  <section class="section">
+    <div class="container">
+      <div class="justify-center mb-10 row xl:mb-14">
+        <div class="lg:col-8">
+          <h2
+            class="text-center"
+            data-aos="fade-up-sm"
+            set:html={markdownify(features.title)}
+          />
+        </div>
+        <div class="lg:col-6">
+          <p class="text-center" data-aos="fade-up-sm">
+            {features.description}
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="flex flex-col-reverse gap-10 md:flex-row justify-center lg:justify-between md:items-stretch"
+      >
+        <!-- Left Interactive Card Preview -->
+        <div class="w-full md:w-1/2">
+          <div
+            class="relative h-full border border-border bg-light rounded-xl overflow-hidden"
+            data-aos="fade-right-sm"
+          >
+            <div
+              class="p-8 md:h-full h-[500px] md:p-14 bg-[url('/images/pattern.png')] bg-[length:60%] bg-center bg-no-repeat"
+            >
+              {
+                features.items.map((item, idx) => (
+                  <div
+                    class={`absolute w-[90%] md:w-max h-max top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300 ${
+                      idx === 0
+                        ? "opacity-100"
+                        : "opacity-0 pointer-events-none"
+                    }`}
+                    data-tab-content={String(item.id)}
+                  >
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      width={259}
+                      height={302}
+                      class="mx-auto"
+                    />
+                    <div class="flex items-center gap-4 px-5 py-3 mt-4 bg-tertiary rounded-xl">
+                      <DynamicIcon
+                        icon={item.icon}
+                        className="text-secondary shrink-0 w-14 h-14"
+                        client:only="react"
+                      />
+                      <div>
+                        <h3 class="pb-1 text-xl text-white">{item.title}</h3>
+                        <p
+                          class="text-xs text-white/50"
+                          set:html={markdownify(item.cardCaption)}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Clickable Triggers -->
+        <div class="w-full md:w-1/2">
+          <div class="row md:gy-4">
+            {
+              features.items.map((item, idx) => (
+                <div data-tab-trigger={String(item.id)} class="cursor-pointer">
+                  <div
+                    class="flex flex-col pb-10 md:pb-7 gap-5 sm:flex-row items-start"
+                    data-aos="fade-left-sm"
+                    data-aos-delay={idx * 100}
+                  >
+                    <div class="p-2 rounded-full bg-secondary/20">
+                      <DynamicIcon
+                        icon={item.icon}
+                        className="text-secondary shrink-0 w-7 h-7"
+                        client:only="react"
+                      />
+                    </div>
+                    <div class="pb-5 hover-border-effect">
+                      <h3 class="pb-4 text-2xl">{item.title}</h3>
+                      <p>{item.description}</p>
+                    </div>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Section: Testimonials + About Split -->
+  <section class="section bg-primary">
+    <div class="container text-white">
+      <div class="pb-24 lg:pb-28">
+        <div class="flex flex-col gap-10 justify-center">
+          <div>
+            <h2 class="text-white text-center pb-4" data-aos="fade-up-sm">
+              {testimonialsData.title}
+            </h2>
+            <p
+              class="max-w-xl mx-auto text-center text-light/80"
+              data-aos="fade-up-sm"
+            >
+              {testimonialsData.subtitle}
+            </p>
+          </div>
+
+          <Testimonial limit={3} dark={true} />
+
+          <div class="inline-block text-center">
+            <a href="/reviews" class="btn btn-outline-secondary">
+              Read All Reviews
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-24 border-t lg:pt-28 border-border/20">
+        <div
+          class="items-center justify-center row md:justify-between gy-5 gx-4 xl:gx-5"
+        >
+          <div class="col-12 md:col-5 order-2 md:order-1">
+            <div class="flex flex-col gap-6">
+              <h2
+                class="text-white"
+                data-aos="fade-up-sm"
+                set:html={markdownify(aboutSplit.title)}
+              />
+              {
+                aboutSplit.paragraphs.map((p) => (
+                  <p class="text-light/80" data-aos="fade-up-sm">
+                    {p}
+                  </p>
+                ))
+              }
+              <div class="inline-block" data-aos="fade-up-sm">
+                <a href={aboutSplit.button.link} class="btn btn-outline-secondary">
+                  {aboutSplit.button.label}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 md:col-6 order-1 md:order-2">
+            <div
+              class="p-8 border bg-tertiary/20 border-border/20 rounded-xl md:px-24 md:py-14"
+              data-aos="fade-up-sm"
+            >
+              <Image
+                src={aboutSplit.image}
+                alt="DuvoTek Security Architecture"
+                width={372}
+                height={435}
+                class="mx-auto"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog / Insights Section -->
+  <section class="pb-0 section">
+    <div class="container">
+      <div class="flex flex-col gap-14">
+        <div class="justify-center row">
+          <div class="lg:col-8">
+            <h2
+              class="pb-4 text-center"
+              data-aos="fade-up-sm"
+              set:html={markdownify(blogSection.title)}
+            />
+            <p class="text-center" data-aos="fade-up-sm">
+              {blogSection.subtitle}
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          {
+            blogPosts.map((post, idx) => (
+              <BlogCard post={post} delay={idx * 100} />
+            ))
+          }
+        </div>
+
+        <div class="inline-block text-center">
+          <a class="btn btn-outline-primary" href="/blog">
+            Read All Articles
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pre-Footer CTA -->
+  <CallToAction />
+</Base>
+
+<script>
+  import Swiper from "swiper";
+  import { Autoplay } from "swiper/modules";
+
+  function initHomeInteractions() {
+    const sliderEl = document.querySelector(".clientlogo-slider") as
+      | (HTMLElement & { swiper?: Swiper })
+      | null;
+    if (sliderEl && !sliderEl.swiper) {
+      new Swiper(sliderEl, {
+        modules: [Autoplay],
+        centeredSlides: true,
+        speed: 6000,
+        spaceBetween: 24,
+        autoplay: {
+          delay: 0,
+          disableOnInteraction: false,
+        },
+        loop: true,
+        breakpoints: {
+          320: { slidesPerView: 2 },
+          768: { slidesPerView: 4 },
+          1200: { slidesPerView: 6 },
+        },
+        allowTouchMove: false,
+      });
+    }
+
+    const triggers = document.querySelectorAll("[data-tab-trigger]");
+    const contents = document.querySelectorAll("[data-tab-content]");
+
+    function activateTab(id: string | null) {
+      if (id === null) return;
+      contents.forEach((c) => {
+        c.classList.remove("opacity-100");
+        c.classList.add("opacity-0", "pointer-events-none");
+      });
+      const target = document.querySelector(`[data-tab-content="${id}"]`);
+      if (target) {
+        target.classList.remove("opacity-0", "pointer-events-none");
+        target.classList.add("opacity-100");
+      }
+    }
+
+    triggers.forEach((el) => {
+      el.addEventListener("click", () => {
+        activateTab(el.getAttribute("data-tab-trigger"));
+      });
+    });
+  }
+
+  document.addEventListener("astro:page-load", initHomeInteractions);
+</script>

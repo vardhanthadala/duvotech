@@ -1,0 +1,35 @@
+---
+import Base from "@/layouts/Base.astro";
+import CustomAccordion from "@/components/functional/CustomAccordion";
+import CallToAction from "@/components/partials/CallToAction.astro";
+import { markdownify } from "@/lib/utils/textConverter";
+import { faqData } from "@/data/siteData";
+---
+
+<Base
+  title="Frequently Asked Questions"
+  description={faqData.header.content}
+>
+  <section class="section bg-light">
+    <div class="container">
+      <div class="max-w-2xl mx-auto text-center">
+        <h1
+          class="pb-4"
+          data-aos="fade-up-sm"
+          set:html={markdownify(faqData.header.title)}
+        />
+        <p
+          class="pb-8 text-balance"
+          data-aos="fade-up-sm"
+          data-aos-delay="100"
+        >
+          {faqData.header.content}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CustomAccordion faqs={faqData} client:only="react" />
+
+  <CallToAction />
+</Base>

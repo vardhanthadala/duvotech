@@ -1,0 +1,209 @@
+---
+import { Image } from "astro:assets";
+import Base from "@/layouts/Base.astro";
+import CallToAction from "@/components/partials/CallToAction.astro";
+import { markdownify } from "@/lib/utils/textConverter";
+import { aboutData, careerData } from "@/data/siteData";
+---
+
+<Base title="About" description={aboutData.hero.description}>
+  <!-- Hero -->
+  <section class="section bg-light">
+    <div class="container">
+      <div class="items-center justify-between row g-4 gy-5 xl:gy-0">
+        <div class="lg:col-5">
+          <h1
+            class="pb-4"
+            data-aos="fade-up-sm"
+            set:html={markdownify(aboutData.hero.title)}
+          />
+          <div data-aos="fade-up-sm" data-aos-delay="100">
+            <p class="pb-6">{aboutData.hero.description}</p>
+            <a href={aboutData.hero.button.link} class="btn btn-primary">
+              {aboutData.hero.button.label}
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-6" data-aos="fade-left-sm" data-aos-delay="200">
+          <Image
+            src={aboutData.hero.image}
+            alt="About DuvoTek"
+            width={1024}
+            height={732}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="pb-0 section">
+    <div class="container">
+      <div class="row g-4">
+        {
+          aboutData.stats.map((stat, idx) => (
+            <div
+              class="sm:col-6 lg:col-4"
+              data-aos="fade-right-sm"
+              data-aos-delay={50 + idx * 100}
+            >
+              <div class="h-full p-8 border border-border rounded-lg">
+                <h2 class="pb-3 text-4xl text-center">{stat.value}</h2>
+                <p class="text-center text-text-light">{stat.label}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Story -->
+  <section class="section">
+    <div class="container">
+      <div class="flex flex-col lg:flex-row items-start justify-between">
+        <div class="w-full lg:w-[40%] max-lg:mb-11" data-aos="fade-up-sm">
+          <h2 set:html={markdownify(aboutData.story.title)} />
+        </div>
+        <div class="w-full lg:w-[55%]">
+          {
+            aboutData.story.paragraphs.map((p, idx) => (
+              <p
+                class={idx === 0 ? "pb-8" : ""}
+                data-aos="fade-up-sm"
+              >
+                {p}
+              </p>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section class="section bg-primary">
+    <div class="container">
+      <div class="justify-between row g-4 gy-5">
+        <div class="lg:col-4">
+          <h3 class="pb-5 text-4xl text-white" data-aos="fade-up-sm">
+            {aboutData.coreValues.title}
+          </h3>
+          <p class="text-light/50" data-aos="fade-up-sm">
+            {aboutData.coreValues.subtitle}
+          </p>
+        </div>
+
+        <div class="text-white lg:col-6">
+          <div class="flex flex-col gap-7">
+            {
+              aboutData.coreValues.items.map((val, idx) => (
+                <div
+                  class="flex flex-col gap-5 pb-5 border-b-2 border-border/20"
+                  data-aos="fade-up-sm"
+                  data-aos-delay={50 + idx * 100}
+                >
+                  <h3 class="text-2xl text-white">{val.title}</h3>
+                  <p class="text-light/80">{val.description}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Members -->
+  <section class="pb-0 section">
+    <div class="container">
+      <div class="mb-10 xl:mb-14">
+        <h2 class="pb-4 text-4xl text-center" data-aos="fade-up-sm">
+          {aboutData.team.title}
+        </h2>
+        <p class="text-center" data-aos="fade-up-sm">
+          {aboutData.team.subtitle}
+        </p>
+      </div>
+
+      <div class="row g-4">
+        {
+          aboutData.team.members.map((member, idx) => (
+            <div
+              class="sm:col-6 md:col-4 lg:col-3"
+              data-aos="fade-up-sm"
+              data-aos-delay={50 + idx * 100}
+            >
+              <div class="p-4 pb-6 border border-border rounded-xl">
+                <Image
+                  src={member.image}
+                  alt={member.name}
+                  width={506}
+                  height={510}
+                  class="pb-3 rounded-inherit w-full object-cover"
+                />
+                <h3 class="pb-1 text-xl">{member.name}</h3>
+                <p class="text-text-light">{member.role}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Open Positions -->
+  <section class="pb-0 mx-5 section">
+    <div class="container">
+      <div class="mb-10 xl:mb-14">
+        <h2 class="pb-4 text-4xl text-center" data-aos="fade-up-sm">
+          {careerData.aboutOpeningsHeading}
+        </h2>
+        <p class="max-w-xl mx-auto text-center" data-aos="fade-up-sm">
+          {careerData.openingsSubtitle}
+        </p>
+      </div>
+
+      <div class="row justify-center">
+        <div class="lg:col-8">
+          {
+            careerData.openings.map((job, idx) => (
+              <div class="flex flex-col gap-5 not-last:mb-5">
+                <div
+                  class="row lg:gx-4 items-center border border-border sm:px-4 py-3 rounded-lg"
+                  data-aos="fade-up-sm"
+                  data-aos-delay={50 + idx * 100}
+                >
+                  <div class="md:col-6">
+                    <div class="flex items-center gap-5">
+                      <div class="bg-secondary/15 w-10 h-10 rounded-full flex justify-center items-center shrink-0">
+                        <p class="text-secondary font-bold text-lg">
+                          {idx + 1}
+                        </p>
+                      </div>
+                      <p class="font-semibold">{job.title}</p>
+                    </div>
+                  </div>
+                  <div class="md:col-6">
+                    <div class="flex justify-between items-center pt-3 lg:pt-0">
+                      <p class="text-text-light">{job.type}</p>
+                      <p class="text-text-light">{job.location}</p>
+                      <a
+                        href={`/career/${job.slug}`}
+                        class="btn border border-secondary text-secondary hover:opacity-80"
+                      >
+                        Apply Now
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CallToAction />
+</Base>

@@ -1,0 +1,99 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/inter/400-italic.css";
+import "@fontsource/inter/500-italic.css";
+import "@fontsource/inter/600-italic.css";
+import "aos/dist/aos.css";
+import "@/styles/main.css";
+
+import config from "@/config/config.json";
+import Header from "@/components/partials/Header.astro";
+import Footer from "@/components/partials/Footer.astro";
+
+interface Props {
+  title?: string;
+  meta_title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  canonical?: string;
+}
+
+const {
+  title,
+  meta_title,
+  description,
+  image,
+  noindex = false,
+  canonical,
+} = Astro.props;
+
+const resolvedTitle = meta_title || title || config.site.title;
+const resolvedDescription = description || config.metadata.meta_description;
+const resolvedImage = new URL(
+  image || config.metadata.meta_image,
+  config.site.base_url
+).toString();
+const canonicalUrl = canonical || new URL(Astro.url.pathname, config.site.base_url).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+    <link rel="shortcut icon" href={config.site.favicon} />
+    <link rel="icon" type="image/svg+xml" href={config.site.favicon} />
+    <meta name="theme-name" content="duvotek" />
+    <meta name="msapplication-TileColor" content="#000000" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000" />
+    <meta name="generator" content={Astro.generator} />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>{resolvedTitle}</title>
+
+    {canonical && <link rel="canonical" href={canonical} item-prop="url" />}
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+
+    <meta name="description" content={resolvedDescription} />
+    <meta name="author" content={config.metadata.meta_author} />
+
+    <meta property="og:title" content={resolvedTitle} />
+    <meta property="og:description" content={resolvedDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={resolvedImage} />
+
+    <meta name="twitter:title" content={resolvedTitle} />
+    <meta name="twitter:description" content={resolvedDescription} />
+    <meta name="twitter:image" content={resolvedImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <ClientRouter />
+  </head>
+  <body>
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import AOS from "aos";
+
+      function aosInit() {
+        AOS.init({
+          duration: 600,
+          once: true,
+        });
+      }
+
+      aosInit();
+      document.addEventListener("astro:after-swap", aosInit);
+    </script>
+  </body>
+</html>

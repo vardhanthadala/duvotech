@@ -1,0 +1,169 @@
+---
+import { Image } from "astro:assets";
+import Base from "@/layouts/Base.astro";
+import CallToAction from "@/components/partials/CallToAction.astro";
+import { markdownify } from "@/lib/utils/textConverter";
+import { careerData } from "@/data/siteData";
+---
+
+<Base title="Career" description={careerData.hero.description}>
+  <section class="section bg-light">
+    <div class="container">
+      <div class="text-center">
+        <h1
+          class="h2 pb-4"
+          data-aos="fade-up-sm"
+          data-aos-delay="100"
+          set:html={markdownify(careerData.hero.title)}
+        />
+        <div data-aos="fade-up-sm" data-aos-delay="200">
+          <p class="max-w-2xl mx-auto pb-8">
+            {careerData.hero.description}
+          </p>
+          <a href={careerData.hero.buttonLink} class="btn btn-primary">
+            {careerData.hero.buttonLabel}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="flex flex-col gap-20">
+        <Image
+          src={careerData.officeImage}
+          alt="DuvoTek Office"
+          width={1160}
+          height={570}
+          class="w-full rounded-xl"
+        />
+
+        <div class="row g-4">
+          {
+            careerData.stats.map((stat, idx) => (
+              <div
+                class="sm:col-6 lg:col-4"
+                data-aos="fade-right-sm"
+                data-aos-delay={100 + idx * 100}
+              >
+                <div class="border border-border rounded-lg p-8 h-full">
+                  <h3 class="text-4xl text-center pb-3">{stat.value}</h3>
+                  <p class="text-center text-text-light">{stat.label}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-primary">
+    <div class="container">
+      <div class="justify-between row g-4 gy-5">
+        <div class="lg:col-4">
+          <h3
+            class="pb-5 text-4xl text-white"
+            data-aos="fade-up-sm"
+            data-aos-delay="100"
+          >
+            {careerData.whyJoin.title}
+          </h3>
+          <p
+            class="text-light/50"
+            data-aos="fade-up-sm"
+            data-aos-delay="200"
+          >
+            {careerData.whyJoin.description}
+          </p>
+        </div>
+
+        <div class="text-white lg:col-6">
+          <div class="flex flex-col gap-7">
+            {
+              careerData.whyJoin.items.map((item, idx) => (
+                <div
+                  class="flex flex-col gap-5 pb-5 border-b-2 border-border/20"
+                  data-aos="fade-up-sm"
+                  data-aos-delay={100 + idx * 100}
+                >
+                  <h3 class="text-2xl text-white">{item.title}</h3>
+                  <p
+                    class="text-light/80"
+                    data-aos="fade-up-sm"
+                    data-aos-delay={200 + idx * 100}
+                  >
+                    {item.description}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-0 mx-5 section">
+    <div class="container">
+      <div class="mb-10 xl:mb-14">
+        <h2
+          class="pb-4 text-4xl text-center"
+          data-aos="fade-up-sm"
+          data-aos-delay="100"
+        >
+          {careerData.openingsHeading}
+        </h2>
+        <p
+          class="max-w-xl mx-auto text-center"
+          data-aos="fade-up-sm"
+          data-aos-delay="200"
+        >
+          {careerData.openingsSubtitle}
+        </p>
+      </div>
+
+      <div class="row justify-center">
+        <div class="lg:col-8">
+          {
+            careerData.openings.map((job, idx) => (
+              <div class="flex flex-col gap-5 not-last:mb-5">
+                <div
+                  class="row lg:gx-4 items-center border border-border sm:px-4 py-3 rounded-lg"
+                  data-aos="fade-up-sm"
+                  data-aos-delay={200 + idx * 100}
+                >
+                  <div class="md:col-6">
+                    <div class="flex items-center gap-5">
+                      <div class="bg-secondary/15 w-10 h-10 rounded-full flex justify-center items-center shrink-0">
+                        <p class="text-secondary font-bold text-lg">
+                          {idx + 1}
+                        </p>
+                      </div>
+                      <p class="font-semibold">{job.title}</p>
+                    </div>
+                  </div>
+                  <div class="md:col-6">
+                    <div class="flex justify-between items-center pt-3 lg:pt-0">
+                      <p class="text-text-light">{job.type}</p>
+                      <p class="text-text-light">{job.location}</p>
+                      <a
+                        href={`/career/${job.slug}`}
+                        class="btn border border-secondary text-secondary hover:opacity-80"
+                      >
+                        Apply Now
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CallToAction />
+</Base>

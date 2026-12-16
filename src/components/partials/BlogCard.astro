@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets";
+import type { BlogPost } from "@/data/siteData";
+
+interface Props {
+  post: BlogPost;
+  delay?: number;
+}
+
+const { post, delay = 0 } = Astro.props;
+---
+
+<div
+  class="relative sm:col-6 lg:col-4 group"
+  data-aos="fade-up-sm"
+  data-aos-delay={delay}
+>
+  <div class="flex flex-col h-full justify-between p-6 border border-border rounded-xl">
+    <div>
+      <div class="overflow-hidden rounded-lg mb-5">
+        <Image
+          src={post.image}
+          alt={post.title}
+          width={333}
+          height={225}
+          class="w-full transition duration-300 group-hover:scale-110 rounded-inherit object-cover"
+        />
+      </div>
+      <a
+        href={`/blog/${post.slug}`}
+        class="h5 font-medium after:absolute after:inset-0 block"
+      >
+        {post.title}
+      </a>
+      <p class="my-5">{post.description}</p>
+    </div>
+
+    <div class="flex items-center justify-between text-sm">
+      <div class="flex items-center gap-2">
+        <Image
+          src={post.authorImage}
+          alt={post.author}
+          width={32}
+          height={32}
+          class="w-8 h-8 rounded-full object-cover"
+        />
+        <p>{post.author}</p>
+      </div>
+      <p>{post.date}</p>
+    </div>
+  </div>
+</div>

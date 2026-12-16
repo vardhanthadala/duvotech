@@ -1,0 +1,36 @@
+---
+interface Props {
+  size?: "sm" | "md";
+}
+
+const { size = "sm" } = Astro.props;
+const isFooter = size === "md";
+---
+
+<span class="inline-flex items-center gap-2.5 select-none">
+  <svg
+    width={isFooter ? 36 : 30}
+    height={isFooter ? 36 : 30}
+    viewBox="0 0 36 36"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <path
+      d="M6.5 4H16.8C24.64 4 31 10.36 31 18.2C31 24.85 26.43 30.44 20.25 32L19.05 27.15C23.04 26.15 26 22.52 26 18.2C26 13.12 21.88 9 16.8 9H9.5V27H14.5V32H6.5C5.12 32 4 30.88 4 29.5V6.5C4 5.12 5.12 4 6.5 4Z"
+      fill="#0A0A0A"
+    />
+    <path
+      d="M13 13.5C13 12.67 13.67 12 14.5 12H16.8C20.22 12 23 14.78 23 18.2C23 21.62 20.22 24.4 16.8 24.4H14.5C13.67 24.4 13 23.73 13 22.9V13.5Z"
+      fill="#5969FC"
+    />
+    <circle cx="17.2" cy="18.2" r="2.2" fill="#FFFFFF" />
+  </svg>
+  <span
+    class={`font-semibold tracking-[-0.035em] text-text-dark leading-none ${
+      isFooter ? "text-[24px]" : "text-[20px]"
+    }`}
+  >
+    Duvo<span class="text-secondary">Tek</span>
+  </span>
+</span>
