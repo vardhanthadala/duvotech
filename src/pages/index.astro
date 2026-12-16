@@ -61,11 +61,11 @@ const marqueeLogos = [...clientLogos, ...clientLogos];
 
       <!-- 3D Globe & Concentric Rings -->
       <div
-        class="relative max-w-[800px] mx-auto mt-[-150px] md:mt-[-300px] translate-y-1/2"
+        class="relative max-w-[800px] mx-auto mt-4 sm:mt-[-40px] md:mt-[-170px] translate-y-[26%]"
       >
         <Image
           src={globeSvg}
-          alt="DuvoTek Global Network"
+          alt="DuvoTek Global Talent Network"
           width={500}
           height={500}
           class="w-full globe-rounds"
@@ -85,7 +85,7 @@ const marqueeLogos = [...clientLogos, ...clientLogos];
               <Image
                 src={logo.src}
                 alt={logo.alt}
-                class="w-auto h-8"
+                class="w-auto h-8 object-contain grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition duration-300"
               />
             </div>
           ))
@@ -107,13 +107,13 @@ const marqueeLogos = [...clientLogos, ...clientLogos];
         {
           servicesPreview.items.map((service, idx) => (
             <div
-              class="p-8 border border-border rounded-xl"
+              class="service-card p-8 border border-border rounded-xl transition-colors duration-300 hover:border-secondary/40"
               data-aos="fade-right-sm"
               data-aos-delay={idx * 100}
             >
               <ServiceIcon
                 name={service.icon}
-                class="w-16 h-16 mb-10 lg:mb-24"
+                class="service-icon w-16 h-16 mb-10 lg:mb-24"
               />
               <h3 class="mb-4 text-2xl">{service.title}</h3>
               <p class="mb-4">{service.description}</p>
@@ -146,98 +146,88 @@ const marqueeLogos = [...clientLogos, ...clientLogos];
     </div>
   </section>
 
-  <!-- Interactive Feature Showcase / Tabs -->
+  <!-- Interactive Feature Showcase -->
   <section class="section">
     <div class="container">
       <div class="justify-center mb-10 row xl:mb-14">
         <div class="lg:col-8">
           <h2
-            class="text-center"
+            class="text-center pb-4"
             data-aos="fade-up-sm"
             set:html={markdownify(features.title)}
           />
-        </div>
-        <div class="lg:col-6">
-          <p class="text-center" data-aos="fade-up-sm">
+          <p class="text-center max-w-xl mx-auto" data-aos="fade-up-sm">
             {features.description}
           </p>
         </div>
       </div>
 
-      <div
-        class="flex flex-col-reverse gap-10 md:flex-row justify-center lg:justify-between md:items-stretch"
-      >
-        <!-- Left Interactive Card Preview -->
-        <div class="w-full md:w-1/2">
-          <div
-            class="relative h-full border border-border bg-light rounded-xl overflow-hidden"
-            data-aos="fade-right-sm"
-          >
-            <div
-              class="p-8 md:h-full h-[500px] md:p-14 bg-[url('/images/pattern.png')] bg-[length:60%] bg-center bg-no-repeat"
-            >
-              {
-                features.items.map((item, idx) => (
-                  <div
-                    class={`absolute w-[90%] md:w-max h-max top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300 ${
-                      idx === 0
-                        ? "opacity-100"
-                        : "opacity-0 pointer-events-none"
-                    }`}
-                    data-tab-content={String(item.id)}
-                  >
+      <div class="flex flex-col-reverse gap-10 md:flex-row justify-center lg:justify-between md:items-center">
+        <!-- Left Clean Illustration Frame -->
+        <div class="w-full md:w-1/2" data-aos="fade-right-sm">
+          <div class="relative border border-border bg-light rounded-xl p-6 sm:p-10 overflow-hidden">
+            {
+              features.items.map((item, idx) => (
+                <div
+                  data-tab-content={String(item.id)}
+                  class={`transition-opacity duration-300 ${
+                    idx === 0
+                      ? "relative opacity-100 z-10"
+                      : "absolute inset-6 sm:inset-10 opacity-0 pointer-events-none z-0"
+                  }`}
+                >
+                  <div class="bg-white border border-border/80 rounded-xl p-4 sm:p-6">
                     <Image
                       src={item.image}
                       alt={item.title}
-                      width={259}
-                      height={302}
-                      class="mx-auto"
+                      width={920}
+                      height={620}
+                      class="w-full h-auto rounded-lg object-contain"
                     />
-                    <div class="flex items-center gap-4 px-5 py-3 mt-4 bg-tertiary rounded-xl">
-                      <DynamicIcon
-                        icon={item.icon}
-                        className="text-secondary shrink-0 w-14 h-14"
-                        client:only="react"
-                      />
-                      <div>
-                        <h3 class="pb-1 text-xl text-white">{item.title}</h3>
-                        <p
-                          class="text-xs text-white/50"
-                          set:html={markdownify(item.cardCaption)}
-                        />
-                      </div>
-                    </div>
                   </div>
-                ))
-              }
-            </div>
+                  <p class="mt-5 text-sm text-text-light text-center">
+                    {item.cardCaption}
+                  </p>
+                </div>
+              ))
+            }
           </div>
         </div>
 
-        <!-- Right Clickable Triggers -->
+        <!-- Right Clickable Feature Triggers -->
         <div class="w-full md:w-1/2">
-          <div class="row md:gy-4">
+          <div class="flex flex-col gap-6">
             {
               features.items.map((item, idx) => (
-                <div data-tab-trigger={String(item.id)} class="cursor-pointer">
+                <button
+                  type="button"
+                  data-tab-trigger={String(item.id)}
+                  aria-pressed={idx === 0 ? "true" : "false"}
+                  class="text-left w-full cursor-pointer"
+                >
                   <div
-                    class="flex flex-col pb-10 md:pb-7 gap-5 sm:flex-row items-start"
+                    class="flex flex-col gap-5 sm:flex-row items-start"
                     data-aos="fade-left-sm"
                     data-aos-delay={idx * 100}
                   >
-                    <div class="p-2 rounded-full bg-secondary/20">
+                    <div class="p-2.5 rounded-full bg-light border border-border shrink-0">
                       <DynamicIcon
                         icon={item.icon}
-                        className="text-secondary shrink-0 w-7 h-7"
+                        className="text-text-dark/80 shrink-0 w-7 h-7"
                         client:only="react"
                       />
                     </div>
-                    <div class="pb-5 hover-border-effect">
-                      <h3 class="pb-4 text-2xl">{item.title}</h3>
+                    <div
+                      data-tab-line
+                      class={`pb-6 w-full hover-border-effect ${
+                        idx === 0 ? "is-active" : ""
+                      }`}
+                    >
+                      <h3 class="pb-3 text-2xl">{item.title}</h3>
                       <p>{item.description}</p>
                     </div>
                   </div>
-                </div>
+                </button>
               ))
             }
           </div>
@@ -264,12 +254,6 @@ const marqueeLogos = [...clientLogos, ...clientLogos];
           </div>
 
           <Testimonial limit={3} dark={true} />
-
-          <div class="inline-block text-center">
-            <a href="/reviews" class="btn btn-outline-secondary">
-              Read All Reviews
-            </a>
-          </div>
         </div>
       </div>
 
@@ -301,15 +285,15 @@ const marqueeLogos = [...clientLogos, ...clientLogos];
 
           <div class="col-12 md:col-6 order-1 md:order-2">
             <div
-              class="p-8 border bg-tertiary/20 border-border/20 rounded-xl md:px-24 md:py-14"
+              class="p-3 sm:p-4 border bg-tertiary/20 border-border/20 rounded-xl overflow-hidden"
               data-aos="fade-up-sm"
             >
               <Image
                 src={aboutSplit.image}
-                alt="DuvoTek Security Architecture"
-                width={372}
-                height={435}
-                class="mx-auto"
+                alt="DuvoTek IT Staffing & Engineering Teams"
+                width={900}
+                height={820}
+                class="w-full h-auto rounded-lg object-cover"
               />
             </div>
           </div>
@@ -319,6 +303,7 @@ const marqueeLogos = [...clientLogos, ...clientLogos];
   </section>
 
   <!-- Blog / Insights Section -->
+  {/*
   <section class="pb-0 section">
     <div class="container">
       <div class="flex flex-col gap-14">
@@ -351,6 +336,7 @@ const marqueeLogos = [...clientLogos, ...clientLogos];
       </div>
     </div>
   </section>
+  */}
 
   <!-- Pre-Footer CTA -->
   <CallToAction />
@@ -360,7 +346,14 @@ const marqueeLogos = [...clientLogos, ...clientLogos];
   import Swiper from "swiper";
   import { Autoplay } from "swiper/modules";
 
+  let featureRotateTimer: number | undefined;
+
   function initHomeInteractions() {
+    if (featureRotateTimer !== undefined) {
+      window.clearInterval(featureRotateTimer);
+      featureRotateTimer = undefined;
+    }
+
     const sliderEl = document.querySelector(".clientlogo-slider") as
       | (HTMLElement & { swiper?: Swiper })
       | null;
@@ -386,26 +379,67 @@ const marqueeLogos = [...clientLogos, ...clientLogos];
 
     const triggers = document.querySelectorAll("[data-tab-trigger]");
     const contents = document.querySelectorAll("[data-tab-content]");
+    const tabIds = Array.from(triggers)
+      .map((el) => el.getAttribute("data-tab-trigger"))
+      .filter((id): id is string => id !== null);
+
+    let activeIdx = 0;
 
     function activateTab(id: string | null) {
       if (id === null) return;
-      contents.forEach((c) => {
-        c.classList.remove("opacity-100");
-        c.classList.add("opacity-0", "pointer-events-none");
+      const matchedIdx = tabIds.indexOf(id);
+      if (matchedIdx !== -1) activeIdx = matchedIdx;
+
+      triggers.forEach((btn) => {
+        const isActive = btn.getAttribute("data-tab-trigger") === id;
+        btn.setAttribute("aria-pressed", String(isActive));
+        const line = btn.querySelector("[data-tab-line]");
+        if (line) {
+          line.classList.toggle("is-active", isActive);
+        }
       });
-      const target = document.querySelector(`[data-tab-content="${id}"]`);
-      if (target) {
-        target.classList.remove("opacity-0", "pointer-events-none");
-        target.classList.add("opacity-100");
+
+      contents.forEach((c) => {
+        const isMatch = c.getAttribute("data-tab-content") === id;
+        c.classList.toggle("relative", isMatch);
+        c.classList.toggle("opacity-100", isMatch);
+        c.classList.toggle("z-10", isMatch);
+        c.classList.toggle("absolute", !isMatch);
+        c.classList.toggle("inset-6", !isMatch);
+        c.classList.toggle("sm:inset-10", !isMatch);
+        c.classList.toggle("opacity-0", !isMatch);
+        c.classList.toggle("pointer-events-none", !isMatch);
+        c.classList.toggle("z-0", !isMatch);
+      });
+    }
+
+    function startAutoRotate() {
+      if (featureRotateTimer !== undefined) {
+        window.clearInterval(featureRotateTimer);
+      }
+      if (tabIds.length > 1) {
+        featureRotateTimer = window.setInterval(() => {
+          activeIdx = (activeIdx + 1) % tabIds.length;
+          activateTab(tabIds[activeIdx]);
+        }, 3000);
       }
     }
 
     triggers.forEach((el) => {
       el.addEventListener("click", () => {
         activateTab(el.getAttribute("data-tab-trigger"));
+        startAutoRotate();
       });
     });
+
+    startAutoRotate();
   }
 
   document.addEventListener("astro:page-load", initHomeInteractions);
+  document.addEventListener("astro:before-swap", () => {
+    if (featureRotateTimer !== undefined) {
+      window.clearInterval(featureRotateTimer);
+      featureRotateTimer = undefined;
+    }
+  });
 </script>

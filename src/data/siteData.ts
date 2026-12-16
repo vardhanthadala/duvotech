@@ -1,19 +1,24 @@
 import type { ImageMetadata } from "astro";
 
-import companyLogo0 from "@/assets/images/company-logo.webp";
-import companyLogo1 from "@/assets/images/company-logo-1.webp";
-import companyLogo2 from "@/assets/images/company-logo-2.webp";
-import companyLogo3 from "@/assets/images/company-logo-3.webp";
-import companyLogo4 from "@/assets/images/company-logo-4.webp";
-import companyLogo5 from "@/assets/images/company-logo-5.webp";
-import companyLogo6 from "@/assets/images/company-logo-6.webp";
+import cloudwaveLogo from "@/assets/images/dexze-cloudwave.webp";
+import tekadroitLogo from "@/assets/images/dexze-tekadroit.webp";
+import rolvatechLogo from "@/assets/images/dexze-rolvatech.webp";
+import sreehisoftLogo from "@/assets/images/dexze-sreehisoft.webp";
+import safeavenLogo from "@/assets/images/dexze-safeaven.webp";
+import hesedLogo from "@/assets/images/dexze-hesed.webp";
+import btsLogo from "@/assets/images/dexze-bts.webp";
+import aistargateLogo from "@/assets/images/dexze-aistargate.webp";
+import surtechLogo from "@/assets/images/dexze-surtech.webp";
 
-import riskImg from "@/assets/images/risk.webp";
-import customerImg from "@/assets/images/customer.webp";
-import assuranceImg from "@/assets/images/assurance.webp";
-import pattern2Img from "@/assets/images/pattern-2.webp";
-import aboutHeroImg from "@/assets/images/about-hero.webp";
 import officeImg1 from "@/assets/images/office-img-1.webp";
+import featureVettingImg from "@/assets/images/feature-vetting.webp";
+import featurePodsImg from "@/assets/images/feature-pods.webp";
+import featureDeliveryImg from "@/assets/images/feature-delivery.webp";
+import teamStaffingSplitImg from "@/assets/images/team-staffing-split.webp";
+import serviceStaffAugImg from "@/assets/images/service-staff-augmentation.webp";
+import serviceDirectHireImg from "@/assets/images/service-direct-hire.webp";
+import serviceHiringPodsImg from "@/assets/images/service-hiring-pods.webp";
+import servicesHeroImg from "@/assets/images/services-hero.webp";
 
 import clientImg1 from "@/assets/images/client-img-1.webp";
 import clientImg2 from "@/assets/images/client-img-2.webp";
@@ -72,276 +77,367 @@ export interface CareerOpening {
 }
 
 export const clientLogos: { src: ImageMetadata; alt: string }[] = [
-  { src: companyLogo0, alt: "Binance" },
-  { src: companyLogo1, alt: "Shopify" },
-  { src: companyLogo2, alt: "YouTube" },
-  { src: companyLogo3, alt: "Canva" },
-  { src: companyLogo4, alt: "Roku" },
-  { src: companyLogo5, alt: "Spotify" },
-  { src: companyLogo6, alt: "Red Hat" },
+  { src: cloudwaveLogo, alt: "Cloudwave AI" },
+  { src: tekadroitLogo, alt: "Tekadroit" },
+  { src: rolvatechLogo, alt: "Rolvatech" },
+  { src: sreehisoftLogo, alt: "Sreehisoft" },
+  { src: safeavenLogo, alt: "Safeaven" },
+  { src: hesedLogo, alt: "Hesed Solutions" },
+  { src: btsLogo, alt: "BTS Singapore" },
+  { src: aistargateLogo, alt: "AI Stargate Tech" },
+  { src: surtechLogo, alt: "Surtech" },
 ];
 
 export const homeData = {
   banner: {
-    title: "Safeguarding Online Presence, <br> **Protecting Your Data Fast.**",
+    title: "Scaling Top Tech Talent, <br> **Powering Your IT Delivery.**",
     content:
-      "In today's digital age, software security is paramount. Vulnerabilities can lead to data breaches, financial losses, and reputational damage.",
+      "Great engineering teams power business velocity. Finding pre-vetted software, cloud, and data talent shouldn't slow down your roadmap or overload internal hiring teams.",
+    image: teamStaffingSplitImg,
     button: {
       enable: true,
-      label: "Get Started Now",
+      label: "Hire Talent Now",
       link: "/contact",
     },
   },
   servicesPreview: {
-    title: "Robust & Tailored <br> Software Security Solutions",
+    title: "Strategic IT Staffing & <br> Managed Technology Services",
     items: [
       {
         icon: "service-1" as const,
-        title: "Security Audits",
+        title: "IT Staff Augmentation",
         description:
-          "Comprehensive security audits: code analysis, penetration testing, secure code review.",
+          "Deploy vetted software engineers, cloud architects, QA automation leads, and DevOps specialists into your sprints fast.",
         link: "/services",
       },
       {
         icon: "service-2" as const,
-        title: "Security Training",
+        title: "Direct Hire & Tech Search",
         description:
-          "Empower your team with practical security training programs focused on secure coding practices.",
+          "Place high-impact full-time engineers and IT leaders rigorously screened for stack depth, ownership, and team fit.",
         link: "/services",
       },
       {
         icon: "service-3" as const,
-        title: "Security Consulting",
+        title: "Managed IT Services",
         description:
-          "Leverage our expertise through tailored security consulting services for secure SDLC implementation.",
+          "Scale cloud infrastructure, application modernization, and 24/7 operational support with dedicated delivery squads.",
         link: "/services",
       },
     ],
   },
   features: {
-    title: "Secure Your Software,<br> **Safeguard Your Business**",
+    title: "Hire Vetted Tech Talent,<br> **Scale Delivery Faster**",
     description:
-      "Our services are tailored to meet the unique security needs of your software and applications. Contact us for a customized solution.",
+      "Our IT staffing and delivery solutions adapt to your stack, sprint cadence, and enterprise workforce roadmap.",
     items: [
       {
         id: 0,
-        icon: "FaAsterisk",
-        image: riskImg,
-        title: "Risk Mitigation",
+        icon: "FaUserCheck",
+        image: featureVettingImg,
+        metricLabel: "Shortlist SLA",
+        metricValue: "72h",
+        title: "Precision Tech Vetting",
         cardCaption:
-          "Proactively identify vulnerabilities and safeguard <br> your software from potential data.",
+          "Every engineer passes live coding, architecture review, and domain screening before you interview.",
         description:
-          "Proactively identify vulnerabilities and safeguard your software from potential data breaches and cyber threats.",
+          "Receive curated shortlists in 72 hours—candidates evaluated hands-on by senior engineers across real production scenarios.",
       },
       {
         id: 1,
-        icon: "FaHandHoldingHeart",
-        image: customerImg,
-        title: "Customer Trust",
+        icon: "FaUsers",
+        image: featurePodsImg,
+        metricLabel: "Talent Retention",
+        metricValue: "94%",
+        title: "Dedicated Talent Pods",
         cardCaption:
-          "Gain up to 90 percent of customer trust to save <br> their business with our security",
+          "Retain up to 94% of placed contractors across multi-quarter product and enterprise IT roadmaps.",
         description:
-          "Build a strong reputation for security and reliability, fostering customer trust in your software solutions.",
+          "Ramp individual contract specialists or cross-functional engineering squads that integrate directly with your leads and tools.",
       },
       {
         id: 2,
-        icon: "FaExpand",
-        image: assuranceImg,
-        title: "Compliance Assurance",
+        icon: "FaLayerGroup",
+        image: featureDeliveryImg,
+        metricLabel: "SLA Accountability",
+        metricValue: "100%",
+        title: "End-to-End IT Delivery",
         cardCaption:
-          "We maintain 100% Compliance Assurance to <br> protect your customer from any security threats.",
+          "Seamless W-2/1099 onboarding, global payroll compliance, and managed SLA accountability worldwide.",
         description:
-          "Stay compliant with industry regulations and standards, avoiding costly fines and legal penalties associated.",
+          "Pair flexible IT staffing with full-cycle cloud, DevOps, and enterprise IT services backed by compliant global payroll and onboarding.",
       },
     ],
   },
   aboutSplit: {
-    title: "Trusted Partners in Fortifying **Software Protecting Businesses**",
+    title: "Trusted Partners in Building **High-Impact Tech Teams**",
     paragraphs: [
-      "DuvoTek is a leading provider of comprehensive software security solutions.",
-      "With a team of seasoned security experts and developers, we offer a range of services including security assessments and secure software development training.",
+      "DuvoTek is a specialized IT staffing and technology services partner trusted by high-growth startups and enterprise CIOs.",
+      "With a global recruiting bench and senior technical assessors, we deliver vetted IT contractors, full-time engineering hires, and managed IT delivery teams.",
     ],
-    image: pattern2Img,
+    image: teamStaffingSplitImg,
     button: {
       label: "Learn More",
       link: "/about",
     },
   },
   blogSection: {
-    title: "Stay Ahead of the Curve: <br> **Insights on Software Security**",
-    subtitle: "Explore our latest articles, whitepapers, and thought leadership content.",
+    title: "Stay Ahead of the Market: <br> **Insights on IT Staffing & Tech**",
+    subtitle:
+      "Explore our latest hiring playbooks, compensation benchmarks, and IT delivery guides.",
   },
 };
 
 export const testimonialsData = {
-  title: "Trusted by Industry Leaders",
+  title: "Trusted by Hiring Leaders",
   subtitle:
-    "See what our clients have to say about our software security solutions. We prioritize integrity and collaboration to safeguard your digital assets.",
+    "See what VPs of Engineering and CIOs say about our IT staffing speed, candidate quality, and managed technology services.",
   items: [
     {
       quote:
-        "DuvoTek's expertise in software security has been invaluable for our organization. Their comprehensive code review and penetration testing services helped us identify and address critical vulnerabilities in our applications.",
-      name: "Jenny Wilson",
-      role: "Founder & CEO",
+        "DuvoTek placed three senior React and Node.js engineers into our Bengaluru and US product squads within eight days. Every shortlisted developer cleared our architecture round on the first attempt.",
+      name: "Arjun Mehta",
+      role: "VP of Engineering, Cloudwave AI",
       image: clientImg1,
     },
     {
       quote:
-        "DuvoTek's comprehensive assessments helped us identify and resolve critical vulnerabilities in our software applications, ensuring we were protected from potential threats before they were exploited.",
-      name: "John Doe",
-      role: "CTO, TechCorp",
+        "Scaling our cloud migration required AWS, Kubernetes, and Terraform specialists we couldn't hire locally in time. DuvoTek staffed our entire cloud pod smoothly without delaying a single sprint.",
+      name: "Priya Nair",
+      role: "CTO, Rolvatech Systems",
       image: clientImg2,
     },
     {
       quote:
-        "The expertise and guidance from DuvoTek's consultants were invaluable in revamping our software security posture. Their tailored approach helped us implement best practices and strengthen our defenses.",
-      name: "Alex Johnson",
-      role: "CISO, FinanceCo",
+        "Unlike high-volume staffing agencies, DuvoTek truly vets engineering depth. Their direct-hire and contract-to-hire search filled critical Data and QA automation leads in under two weeks.",
+      name: "Vikramaditya Rao",
+      role: "Head of IT Delivery, Hesed Solutions",
       image: clientImg3,
     },
     {
       quote:
-        "DuvoTek's comprehensive security assessments helped us gain a deep understanding of our applications' vulnerabilities. Their thorough approach and expert recommendations enabled us to strengthen our security posture significantly.",
-      name: "David Lee",
-      role: "CTO, InnovaTech Solutions",
-      image: clientImg4,
+        "We partner with DuvoTek for both contract IT augmentation and managed DevOps workflows. Their engineers onboard rapidly, own deliverables end to end, and collaborate seamlessly across time zones.",
+      name: "Ananya Sharma",
+      role: "Director of Engineering, Safeaven",
+      image: clientImg2,
     },
     {
       quote:
-        "Partnering with DuvoTek transformed how our engineering teams ship secure code. Their automated security reviews and practical playbooks elevated our release confidence across every service.",
-      name: "Jessica Brown",
-      role: "Director of Software",
+        "Working with DuvoTek cut our technical hiring cycle in half. Receiving pre-vetted, sprint-ready shortlists saved our engineering managers dozens of interview hours every quarter.",
+      name: "Karthik Subramanian",
+      role: "CIO, Surtech Systems",
+      image: clientImg1,
+    },
+    {
+      quote:
+        "DuvoTek helped us replace fragmented vendor contracts with a reliable IT staffing bench and 24/7 cloud support squad, keeping enterprise product releases predictable.",
+      name: "Rohan Deshmukh",
+      role: "VP of IT Operations, Tekadroit",
       image: clientImg3,
-    },
-    {
-      quote:
-        "DuvoTek's continuous threat modeling and SDLC advisory helped us eliminate architectural blind spots early, cutting remediation time in half while meeting strict enterprise compliance.",
-      name: "Robert Davis",
-      role: "CISO, DataSecure Corp",
-      image: clientImg4,
     },
   ],
 };
 
 export const ctaData = {
-  title: "Fortify Your Software, Secure Your Future",
+  title: "Build Your Tech Team, Accelerate Your Roadmap",
   description:
-    "With a team of seasoned security experts and developers, we offer a range of services including security assessments.",
+    "Partner with our IT staffing specialists and delivery architects to hire vetted engineers or launch a dedicated IT squad in days.",
   buttonLabel: "Get Started Now",
   buttonLink: "/contact",
 };
 
 export const aboutData = {
   hero: {
-    title: "DuvoTek Security: Safeguarding Your **Digital Frontier**",
+    title: "DuvoTek Talent: Powering Your **IT Workforce**",
     description:
-      "At DuvoTek, we are dedicated to fortifying your software applications and systems against ever-evolving cyber threats.",
-    image: aboutHeroImg,
+      "At DuvoTek, we connect ambitious enterprises with vetted software engineers, cloud specialists, and managed IT delivery teams.",
+    image: teamStaffingSplitImg,
     button: {
-      label: "Join Our Team",
+      label: "Explore Open Roles",
       link: "/career",
     },
   },
   stats: [
-    { value: "2010", label: "FOUNDED IN" },
-    { value: "100+ Company", label: "PORTFOLIO" },
-    { value: "Silicon Valley", label: "HEADQUARTER" },
+    { value: "2020", label: "FOUNDED IN" },
+    { value: "150+ Clients", label: "ENTERPRISE PARTNERS" },
+    { value: "Hyderabad", label: "HEADQUARTERS" },
   ],
   story: {
-    title: "Safeguarding Your <br> Digital Frontier",
+    title: "Transforming How Teams <br> Hire & Scale IT",
     paragraphs: [
-      "At DuvoTek, we are dedicated to fortifying your software applications and systems against ever-evolving cyber threats. Our mission is to empower your organization with robust security solutions.",
-      "Founded in 2012, DuvoTek has established itself as a trusted partner in the software security domain. Our team of seasoned security experts and developers possesses extensive knowledge and hands-on experience in identifying and mitigating vulnerabilities, implementing secure coding practices, and fortifying software architectures.",
+      "At DuvoTek, we believe technology roadmaps succeed or stall on the strength of the people building them. Traditional staffing agencies flood hiring managers with unvetted resumes, wasting valuable engineering hours.",
+      "Founded in 2020 in Hyderabad, DuvoTek combines deep technical recruiting networks with hands-on engineering evaluation. Whether you need contract staff augmentation for an urgent cloud launch, permanent direct-hire specialists, or managed IT services across application support and DevOps, we deliver talent that performs from week one.",
     ],
   },
   coreValues: {
     title: "Our Core Values",
     subtitle:
-      "We understand that software security is a multifaceted challenge that requires a holistic approach.",
+      "Effective IT staffing and technology delivery demand technical rigor, transparency, and true partnership.",
     items: [
       {
-        title: "Integrity",
+        title: "Precision Vetting",
         description:
-          "We uphold the highest ethical standards and prioritize transparency in our operations, fostering trust with our clients.",
+          "Every candidate is assessed by practicing engineers and domain leads for architecture depth, code quality, and communication before reaching your inbox.",
       },
       {
-        title: "Expertise",
+        title: "Speed Without Compromise",
         description:
-          "Our team continuously invests in staying ahead of the curve, mastering the latest security best practices, technologies, and industry trends.",
+          "Our curated active bench and global talent pipelines deliver interview-ready shortlists within 72 hours while maintaining a high hiring bar.",
       },
       {
-        title: "Collaboration",
+        title: "Flexible Engagement",
         description:
-          "We partner closely with engineering, product, and leadership teams to embed practical security practices into every stage of delivery.",
+          "Scale effortlessly across contract, contract-to-hire, direct placement, and managed IT service models tailored to shifting budget and project cycles.",
       },
       {
-        title: "Continuous Improvement",
+        title: "Long-Term Retention",
         description:
-          "We embrace a culture of continuous learning and strive to enhance our services consistently, ensuring we provide cutting-edge security solutions.",
+          "We stay engaged well beyond placement day with structured onboarding check-ins, consultant support, and workforce planning.",
       },
     ],
   },
   team: {
-    title: "Team Pioneers in Online & Software Security Excellence",
+    title: "Leadership Driving IT Staffing & Technology Delivery",
     subtitle:
-      "A team defined by reliability, vigilance, and commitment to safeguarding clients' digital assets.",
+      "Technical recruiters, engineering assessors, and IT delivery directors focused on your workforce outcomes.",
     members: [
-      { name: "Guy Hawkins", role: "Co Founder and CEO", image: memberImg1 },
-      { name: "Leslie Alexander", role: "Co Founder and CTO", image: memberImg2 },
-      { name: "Marvin McKinney", role: "Head of Marketing", image: memberImg3 },
-      { name: "Courtney Henry", role: "UI Designer", image: memberImg4 },
-      { name: "Cameron Williamson", role: "Software Developer", image: memberImg5 },
-      { name: "Dianne Russell", role: "Junior Developer", image: memberImg6 },
-      { name: "Theresa Webb", role: "Marketing Manager", image: memberImg7 },
-      { name: "Kathryn Murphy", role: "Content Writer", image: memberImg8 },
+      { name: "Guy Hawkins", role: "Co-Founder & CEO", image: memberImg1 },
+      { name: "Leslie Alexander", role: "Co-Founder & CTO", image: memberImg2 },
+      { name: "Marvin McKinney", role: "VP of IT Staffing", image: memberImg3 },
+      { name: "Courtney Henry", role: "Head of Client Delivery", image: memberImg4 },
+      { name: "Cameron Williamson", role: "Principal Tech Assessor", image: memberImg5 },
+      { name: "Dianne Russell", role: "Lead Technical Recruiter", image: memberImg6 },
+      { name: "Theresa Webb", role: "Cloud & DevOps Practice Lead", image: memberImg7 },
+      { name: "Kathryn Murphy", role: "Talent Operations Manager", image: memberImg8 },
     ],
   },
 };
 
 export const servicesData = {
   hero: {
-    title: "Our Security solutions make **your online presence safe!**",
+    eyebrow: "IT Staffing Services",
+    title: "Precision IT Staffing <br> **Built for Engineering Velocity**",
     description:
-      "In today's digital age, software security is paramount. Vulnerabilities can lead to data breaches, financial losses, and reputational damage.",
-    buttonLabel: "Get Started Now",
+      "Access pre-vetted software engineers, cloud architects, QA specialists, and technical leaders ready to embed directly into your sprints across contract, contract-to-hire, and direct placement models.",
+    image: servicesHeroImg,
+    buttonLabel: "Request Talent Now",
     buttonLink: "/contact",
+    secondaryButtonLabel: "Explore Hiring Models",
+    secondaryButtonLink: "#staffing-models",
+    specialties: [
+      {
+        label: "Full-Stack & Web",
+        roles: "TypeScript, React, Next.js, Node.js, Python, Go, Java",
+        fit: "Contract, Contract-to-Hire & Direct Hire · 72h Shortlist",
+      },
+      {
+        label: "Cloud & DevOps",
+        roles: "AWS, Azure, GCP, Kubernetes, Terraform, CI/CD, SRE",
+        fit: "Senior Cloud & Infrastructure Engineers · India, USA, UK, AU",
+      },
+      {
+        label: "Data & AI / ML",
+        roles: "Data Pipelines, Databricks, Snowflake, MLOps, LLM Engineering",
+        fit: "Vetted Specialists & Dedicated Pods · Fast Ramp",
+      },
+      {
+        label: "QA & Automation",
+        roles: "Playwright, Cypress, Selenium, API & Load Testing Leads",
+        fit: "Contract QA Specialists & Embedded Test Pods · 72h Shortlist",
+      },
+      {
+        label: "Enterprise & Tech Leads",
+        roles: "Staff Engineers, Principal Architects, Engineering Managers, SAP/ERP",
+        fit: "Executive Direct Search & Replacement Guarantee",
+      },
+    ],
   },
+  testimonialsSubtitle:
+    "See what VPs of Engineering and CIOs say about our IT staffing speed, technical vetting, and long-term talent retention.",
   services: [
     {
-      title: "Security Audits",
-      icon: "service-1" as const,
-      spin: true,
+      id: "staff-augmentation",
+      title: "IT Staff Augmentation",
+      summary: "Contract engineers & specialists ready in 72 hours",
+      image: serviceStaffAugImg,
       reversed: false,
       paragraphs: [
-        "Identify vulnerabilities and security flaws in your codebase through comprehensive code analysis, ensuring compliance with industry standards and best practices.",
-        "Simulate real-world cyber attacks to uncover weaknesses in your applications and systems, allowing you to proactively address potential entry points for malicious actors.",
+        "Bridge urgent skill gaps and accelerate product releases with pre-vetted contract engineers across Full-Stack, Backend, Frontend, Mobile, Cloud/DevOps, Data Engineering, AI/ML, and QA Automation.",
+        "DuvoTek handles live technical screening, reference verification, compliant payroll, and rapid onboarding—delivering tailored shortlists in 72 hours so your engineering leaders spend time shipping instead of sorting resumes.",
       ],
-      buttonLabel: "Get Started",
+      buttonLabel: "Hire Contract Talent",
       buttonLink: "/contact",
     },
     {
-      title: "Security Training",
-      icon: "service-2" as const,
-      spin: true,
+      id: "direct-hire",
+      title: "Direct Hire & Tech Search",
+      summary: "Permanent Staff engineers, architects & tech leadership",
+      image: serviceDirectHireImg,
       reversed: true,
       paragraphs: [
-        "Equip your development team with the knowledge and skills to write secure, resilient, and robust code through comprehensive training programs covering secure coding techniques, vulnerability prevention, and industry best practices.",
-        "Empower your team to identify and address security risks early in the development lifecycle through hands-on threat modeling workshops, enabling them to design secure architectures and mitigate potential threats.",
+        "Secure permanent engineering talent built to grow with your company, from Senior and Staff Software Engineers to Principal Architects, Engineering Managers, VPs of Engineering, and CTO/CIO leadership.",
+        "Our technical recruiters map passive talent networks and evaluate system design mastery, communication, and long-term retention fit—backed by our straightforward placement replacement guarantee.",
       ],
-      buttonLabel: "Get Started",
+      buttonLabel: "Start a Direct-Hire Search",
       buttonLink: "/contact",
     },
     {
-      title: "Security Consulting",
-      icon: "service-3" as const,
-      spin: false,
+      id: "dedicated-pods",
+      title: "Contract-to-Hire & Dedicated Pods",
+      summary: "Multi-role engineering squads & conversion flexibility",
+      image: serviceHiringPodsImg,
       reversed: false,
       paragraphs: [
-        "Integrate security best practices throughout your entire software development lifecycle (SDLC) with expert guidance and customized solutions, ensuring security is a fundamental consideration at every stage.",
-        "Develop comprehensive strategies to identify, assess, and mitigate security risks within your organization through thorough risk assessments and risk management frameworks tailored to your specific needs.",
+        "Assemble multi-role engineering squads—or deploy specialized contractors with flexible conversion options—giving your leaders time to validate velocity and team dynamics before extending full-time offers.",
+        "Scale distributed engineering hiring across India, the USA, the UK, and Australia with localized compliance, transparent rate cards, and ongoing consultant retention support from our global recruiting bench.",
       ],
-      buttonLabel: "Get Started",
+      buttonLabel: "Build Your Hiring Pod",
       buttonLink: "/contact",
+    },
+  ],
+  cta: {
+    title: "Hire Pre-Vetted IT Talent, Faster",
+    description:
+      "Partner with our technical recruiters and engineering assessors to place contract specialists, assemble dedicated hiring pods, or close key full-time roles in days.",
+    buttonLabel: "Request Talent Now",
+    buttonLink: "/contact",
+  },
+};
+
+export const servicesFaqData = {
+  title: "IT Staffing Frequently Asked Questions",
+  content:
+    "Common questions hiring managers and engineering leaders ask before partnering with DuvoTek for technical staffing.",
+  faqs: [
+    {
+      question: "What makes DuvoTek's IT staffing different from traditional agencies?",
+      answer:
+        "Every candidate at DuvoTek goes through live coding evaluations, architecture reviews, and domain screening led by experienced engineers before reaching your hiring panel—eliminating unvetted resume spam.",
+    },
+    {
+      question: "How quickly can DuvoTek deliver vetted IT staffing shortlists?",
+      answer:
+        "For active contract staff augmentation and technical pod requests, we typically deliver a curated shortlist of 3 to 5 vetted candidates within 72 hours, with onboarding in as little as 5 to 10 business days.",
+    },
+    {
+      question: "What engineering and IT roles do you staff?",
+      answer:
+        "We specialize in Full-Stack & Backend (TypeScript, Node.js, Python, Java, Go, .NET), Frontend & Mobile (React, Next.js, iOS/Android), Cloud & DevOps (AWS, Azure, GCP, Kubernetes, Terraform), Data & AI/ML, QA Automation, and Security/Platform roles.",
+    },
+    {
+      question: "Do you offer contract staffing, contract-to-hire, and permanent direct hire?",
+      answer:
+        "Yes. You can engage DuvoTek for flexible hourly or monthly contract engineers, risk-free contract-to-hire placements with simple conversion paths, multi-seat dedicated hiring pods, or permanent direct-hire searches.",
+    },
+    {
+      question: "What happens if a placed contractor or permanent hire is not the right fit?",
+      answer:
+        "Every staffing engagement includes a straightforward replacement guarantee—if a contractor or permanent placement does not meet expectations during the guarantee period, we fast-track a qualified replacement at zero additional search fee.",
+    },
+    {
+      question: "How do we start a technical staffing search with DuvoTek?",
+      answer:
+        "Share your open role requirements, preferred region (India, USA, UK, or Australia), tech stack, and target start date via our Contact page. An account lead will schedule a quick intake call and begin sourcing the same day.",
     },
   ],
 };
@@ -349,211 +445,205 @@ export const servicesData = {
 export const faqData = {
   enable: true,
   header: {
-    title: "Unlocking Software Security: **Your Questions Answered**",
+    title: "Simplifying IT Staffing: **Your Questions Answered**",
     content:
-      "Explore our comprehensive FAQ section to gain valuable insights and clarity on software security best practices, services, and solutions.",
+      "Explore clear answers on DuvoTek's technical vetting workflow, staffing turnaround times, contract vs. direct-hire models, and managed IT services.",
   },
   title: "Frequently Asked Questions",
   content:
-    "This FAQ section covers common questions that potential clients may have about software security.",
+    "Common questions hiring managers and IT leaders ask before partnering with DuvoTek.",
   faqs: [
     {
-      question: "What is software security, and why is it important?",
+      question: "What makes DuvoTek's IT staffing different from traditional agencies?",
       answer:
-        "Software security refers to the practices and measures taken to protect software applications and systems from potential vulnerabilities, threats, and cyber attacks. It is crucial because software powers critical infrastructure, handles sensitive data, and enables essential business.",
+        "Every candidate at DuvoTek goes through live technical evaluations, portfolio/code reviews, and domain screening led by experienced engineers before reaching your team—so you only interview genuinely qualified specialists.",
     },
     {
-      question: "What services does DuvoTek offer?",
+      question: "How quickly can DuvoTek deliver vetted IT candidates?",
       answer:
-        "DuvoTek offers end-to-end software security audits, penetration testing, secure code reviews, hands-on developer security training, threat modeling workshops, and bespoke AppSec and SDLC consulting.",
+        "For active contract staff augmentation requests, we typically present a curated shortlist of 3 to 5 vetted candidates within 72 hours, with onboarding possible in as little as 5 to 10 business days.",
     },
     {
-      question: "How does DuvoTek ensure the confidentiality of client information?",
+      question: "What technical roles and skill sets do you staff?",
       answer:
-        "We enforce strict mutual non-disclosure agreements, zero-trust encrypted handling of source code and findings, isolated assessment environments, and minimal data retention policies across all client engagements.",
+        "We staff across Full-Stack & Backend (TypeScript, Node.js, Python, Java, Go, .NET), Frontend/Mobile (React, Next.js, iOS/Android), Cloud & DevOps (AWS, Azure, GCP, Kubernetes, Terraform), Data & AI/ML, QA Automation, and Enterprise IT/ERP.",
     },
     {
-      question: "What industries does DuvoTek serve?",
+      question: "Do you offer contract, contract-to-hire, direct hire, and managed IT services?",
       answer:
-        "DuvoTek partners with fast-growing SaaS platforms, fintech and financial services, healthcare technology providers, e-commerce enterprises, and critical cloud infrastructure teams worldwide.",
+        "Yes. You can engage DuvoTek for flexible hourly/monthly contract augmentation, risk-free contract-to-hire conversions, permanent direct-hire search, or full statement-of-work (SOW) managed IT delivery squads.",
     },
     {
-      question: "How long does a typical security assessment or consulting engagement take?",
+      question: "What happens if a placed contractor or hire is not the right fit?",
       answer:
-        "Focused application penetration tests and targeted code reviews typically take 1 to 3 weeks, while comprehensive SDLC architecture transformations and ongoing advisory programs scale to your release roadmap.",
+        "Every engagement includes a clear replacement guarantee—if a contractor or permanent placement does not meet expectations during the guarantee window, we fast-track a replacement at zero additional search fee.",
     },
     {
-      question: "How can our engineering team get started with DuvoTek?",
+      question: "How do we start a staffing request or IT services engagement?",
       answer:
-        "Reach out via our Contact page with your application scope and timeline. Our security architects will schedule a scoping session and deliver a tailored engagement plan within 48 hours.",
+        "Send us your role requirements, tech stack, and timeline via our Contact page. A dedicated technical account lead will run a 20-minute intake call and kick off sourcing the same day.",
     },
   ],
 };
 
 export const careerData = {
   hero: {
-    title: "Join the Vanguard: Careers **at DuvoTek**",
+    title: "Accelerate Your Tech Career **with DuvoTek**",
     description:
-      "Build the next generation of resilient software defenses alongside experienced security engineers, researchers, and designers.",
-    buttonLabel: "See Job Openings",
-    buttonLink: "/contact",
+      "Explore high-impact engineering, cloud, data, and technical recruiting roles across DuvoTek's client network and internal IT delivery teams.",
+    buttonLabel: "See Open Roles",
+    buttonLink: "#open-positions",
   },
   officeImage: officeImg1,
   stats: [
-    { value: "2010", label: "FOUNDED IN" },
-    { value: "100+ Company", label: "PORTFOLIO" },
-    { value: "Silicon Valley", label: "HEADQUARTER" },
+    { value: "2020", label: "FOUNDED IN" },
+    { value: "150+ Clients", label: "HIRING PARTNERS" },
+    { value: "Hyderabad", label: "HEADQUARTERS" },
   ],
   whyJoin: {
-    title: "Why Join DuvoTek?",
+    title: "Why Grow With DuvoTek?",
     description:
-      "At DuvoTek, we are more than just a company – we are a community of passionate professionals dedicated to safeguarding the digital world.",
+      "Whether joining our internal team or deploying onto top enterprise engagements, DuvoTek puts engineer growth and clarity first.",
     items: [
       {
-        title: "Pioneering Solutions",
+        title: "High-Impact Projects",
         description:
-          "As a leader in the software security industry, we are at the forefront of developing cutting-edge solutions that protect organizations from ever-evolving cyber threats.",
+          "Work directly on modern cloud platforms, mission-critical SaaS architectures, and enterprise data modernization programs.",
       },
       {
-        title: "Collaborative Culture",
+        title: "Transparent Matching",
         description:
-          "We foster a collaborative and inclusive culture where diverse perspectives are valued and encouraged.",
+          "No vague job specs or surprise scope changes—we match your exact engineering strengths with teams where you can ship and thrive.",
       },
       {
-        title: "Professional Growth",
+        title: "Continuous Career Mobility",
         description:
-          "At DuvoTek, we prioritize the professional development of our employees. We offer continuous training opportunities, mentorship programs, and exposure to the latest technologies and methodologies, ensuring you stay ahead of the curve in the rapidly evolving software security landscape.",
+          "Access ongoing certification support, multi-quarter contract extensions, or seamless conversions to full-time enterprise roles.",
       },
       {
-        title: "Meaningful Impact",
+        title: "Dedicated Consultant Care",
         description:
-          "Your contributions at DuvoTek will have a direct and meaningful impact on protecting digital assets and securing critical software applications.",
+          "Enjoy reliable payroll, clean onboarding, benefits options, and responsive account managers who advocate for your success.",
       },
     ],
   },
-  openingsHeading: "Our Opened positions",
-  aboutOpeningsHeading: "Join Our Dynamic Team",
+  openingsHeading: "Featured IT & Engineering Roles",
+  aboutOpeningsHeading: "Open IT & Tech Opportunities",
   openingsSubtitle:
-    "Explore exciting opportunities to be part of DuvoTek's journey. We're on the lookout for talented individuals.",
+    "Explore active contract-to-hire, full-time engineering, and internal staffing positions open right now.",
   openings: [
     {
       slug: "career-1",
-      title: "UI/UX Designer",
-      type: "Full-time",
-      location: "Remote",
-      vacancies: "2x Vacant",
-      salary: "$30.00/Year",
+      title: "Senior Full-Stack Engineer",
+      type: "Contract-to-Hire",
+      location: "Remote (US)",
+      vacancies: "2x Openings",
+      salary: "$140K–$170K/yr",
       intro:
-        "At DuvoTek, we are seeking a talented and passionate UI/UX Designer to join our team of software security experts. In this role, you will play a vital part in crafting exceptional user experiences for our cutting-edge security solutions and platforms.",
+        "DuvoTek is placing Senior Full-Stack Engineers (TypeScript, React/Next.js, Node.js, PostgreSQL) onto a fast-growing enterprise SaaS client team building high-throughput workflow and analytics applications.",
       responsibilities: [
-        "Collaborate with cross-functional teams, including developers, security analysts, and product managers, to understand user needs and translate them into intuitive and user-friendly designs.",
-        "Conduct user research, usability testing, and analyze user behavior to identify areas for improvement and inform design decisions.",
-        "Create wireframes, prototypes, and high-fidelity mockups to communicate design concepts and gather feedback from stakeholders.",
-        "Design visually appealing and consistent user interfaces that adhere to best practices and industry standards for usability, accessibility, and branding guidelines.",
-        "Stay up-to-date with emerging design trends, technologies, and software security industry developments to continuously improve our products' user experience.",
-        "Participate in design reviews and provide constructive feedback to ensure design quality and consistency across our product portfolio.",
+        "Architect and ship scalable full-stack web features across React, TypeScript, and Node.js microservices.",
+        "Design resilient REST/GraphQL APIs and optimize PostgreSQL query performance for enterprise workloads.",
+        "Collaborate directly with product managers, UI designers, and DevOps leads in agile two-week sprints.",
+        "Write clean unit and integration tests and participate in constructive peer code reviews.",
+        "Mentor mid-level engineers and contribute to front-end design system consistency.",
       ],
       requirements: [
-        "Bachelor's degree in Human-Computer Interaction (HCI), Interaction Design, Graphic Design, or a related field.",
-        "Proven experience in UI/UX design, with a strong portfolio demonstrating successful projects and design thinking methodologies.",
-        "Proficiency in industry-standard design tools such as Sketch, Figma, Adobe Creative Suite, or similar.",
-        "Strong understanding of user-centered design principles, usability best practices, and accessibility guidelines.",
-        "Excellent communication and collaboration skills, with the ability to articulate design decisions and present ideas effectively.",
-        "Analytical mindset with the ability to synthesize user research data and translate it into meaningful design solutions.",
-        "Familiarity with front-end development technologies (HTML, CSS, JavaScript) is a plus.",
-        "Knowledge of software security principles and best practices is preferred but not required.",
+        "5+ years of production full-stack software engineering experience using TypeScript, React, and Node.js.",
+        "Strong command of relational databases (PostgreSQL), caching (Redis), and modern cloud deployments (AWS or GCP).",
+        "Experience building accessible, responsive UI components with Tailwind CSS or modern CSS systems.",
+        "Clear written and verbal communication skills for remote cross-functional collaboration.",
+        "Track record owning features end to end from architecture design to production monitoring.",
       ],
       offers: [
-        "Competitive compensation package, including a comprehensive benefits plan.",
-        "Opportunities for professional growth and training in the latest design tools and methodologies.",
-        "A collaborative and innovative work environment that values creativity and personal development.",
-        "The chance to work on cutting-edge software security solutions that make a real impact in protecting digital assets.",
-        "If you are passionate about creating exceptional user experiences and have a strong desire to contribute to the field of software security, we encourage you to apply for this exciting opportunity at DuvoTek.",
-        "To apply, please submit your resume, portfolio, and a brief cover letter outlining your qualifications and interest in the role.",
+        "Competitive hourly W-2/corp-to-corp contract rate or salaried conversion package ($140K–$170K/yr).",
+        "Comprehensive health benefits, timely bi-weekly payroll, and smooth onboarding with DuvoTek support.",
+        "100% remote flexibility with modern hardware allowance and zero commute.",
+        "Clear pathway to permanent full-time conversion with our enterprise partner after 6 months.",
       ],
     },
     {
       slug: "career-2",
-      title: "Framer Developer",
+      title: "Cloud & DevOps Architect",
       type: "Full-time",
-      location: "Remote",
-      vacancies: "2x Vacant",
-      salary: "$30.00/Year",
+      location: "Remote / Hybrid",
+      vacancies: "2x Openings",
+      salary: "$155K–$185K/yr",
       intro:
-        "At DuvoTek, we are seeking a skilled Framer Developer to transform complex cybersecurity workflows and interactive product stories into fast, responsive web experiences.",
+        "We are seeking a hands-on Cloud & DevOps Architect to lead multi-region AWS infrastructure automation, Kubernetes platform reliability, and CI/CD standardization across DuvoTek client engagements.",
       responsibilities: [
-        "Build interactive marketing pages, microsites, and product showcases in Framer with pixel-accurate responsiveness.",
-        "Collaborate closely with DuvoTek designers and engineers to translate Figma systems into reusable interactive components.",
-        "Optimize animations, page load performance, and accessibility across desktop and mobile viewports.",
-        "Maintain clean CMS structures and documentation so marketing and product teams can ship updates seamlessly.",
+        "Design and manage production Kubernetes (EKS) clusters, Terraform Infrastructure-as-Code modules, and zero-downtime deployment pipelines.",
+        "Implement unified observability stacks using OpenTelemetry, Prometheus, Grafana, and Datadog.",
+        "Partner with enterprise IT and engineering leads to lower cloud spend while strengthening uptime SLAs.",
+        "Automate secrets management, IAM least-privilege policies, and disaster recovery runbooks.",
       ],
       requirements: [
-        "Proven portfolio of production websites built in Framer with custom React/TypeScript overrides.",
-        "Strong grasp of modern CSS layout, motion choreography, and responsive typography.",
-        "Familiarity with web security hygiene, performance budgets, and SEO best practices.",
-        "Strong communication skills and comfort working asynchronously with distributed teams.",
+        "6+ years in Cloud Engineering, SRE, or DevOps roles managing AWS or Azure production environments.",
+        "Deep hands-on expertise with Terraform, Kubernetes, Docker, and GitHub Actions or GitLab CI.",
+        "Strong Linux networking, load balancing, and container optimization experience.",
+        "AWS Solutions Architect Professional or CKA certification is strongly valued.",
       ],
       offers: [
-        "Competitive compensation package, including a comprehensive benefits plan.",
-        "Remote-first flexibility and dedicated hardware & learning stipends.",
-        "A collaborative and innovative work environment that values craft and security engineering.",
-        "Direct impact on how enterprise teams discover and adopt DuvoTek security solutions.",
+        "Competitive base salary ($155K–$185K/yr) plus annual performance bonus and benefits.",
+        "Annual cloud certification and conference stipend.",
+        "Flexible hybrid or remote schedule collaborating with senior platform architects.",
+        "High-autonomy technical leadership across flagship enterprise cloud transformations.",
       ],
     },
     {
       slug: "career-3",
-      title: "Webflow Developer",
+      title: "Lead Data & AI Engineer",
       type: "Full-time",
       location: "Remote",
-      vacancies: "2x Vacant",
-      salary: "$30.00/Year",
+      vacancies: "1x Opening",
+      salary: "$160K–$195K/yr",
       intro:
-        "At DuvoTek, we are looking for a detail-oriented Webflow Developer to architect scalable, high-converting digital experiences for our security research and advisory lines.",
+        "DuvoTek is looking for a Lead Data & AI Engineer to build reliable data pipelines, analytics lakehouses, and production LLM integration workflows for enterprise technology clients.",
       responsibilities: [
-        "Translate high-fidelity designs into clean, semantic Webflow builds using scalable class naming conventions.",
-        "Architect structured CMS collections for security whitepapers, case studies, and engineering resources.",
-        "Implement subtle JavaScript interactions, form integrations, and technical SEO optimizations.",
-        "Partner with product marketing and design leads to ship rapid experiments and landing pages.",
+        "Build and maintain scalable ETL/ELT pipelines using Python, Apache Spark, dbt, and Snowflake or Databricks.",
+        "Productionize RAG search and structured AI workflow services with clear latency, evaluation, and cost guardrails.",
+        "Establish data quality monitoring, lineage governance, and automated schema testing.",
+        "Collaborate with product and BI stakeholders to turn raw operational telemetry into executive insights.",
       ],
       requirements: [
-        "Extensive hands-on experience building production B2B/SaaS websites in Webflow.",
-        "Proficiency with HTML, CSS, JavaScript, and Webflow CMS API integrations.",
-        "Sharp eye for typography, grid alignment, spacing consistency, and cross-browser QA.",
-        "Ability to thrive in a remote, high-ownership engineering culture.",
+        "5+ years building production data engineering pipelines in Python and SQL at scale.",
+        "Hands-on experience with Snowflake, BigQuery, Databricks, dbt, and modern orchestration (Airflow/Dagster).",
+        "Practical experience integrating vector databases or enterprise LLM APIs safely into backend services.",
+        "Strong communication skills able to translate business KPIs into clean data models.",
       ],
       offers: [
-        "Competitive compensation package, including a comprehensive benefits plan.",
-        "Opportunities for professional growth and cross-disciplinary security training.",
-        "Supportive, remote-friendly team focused on long-term quality over rush work.",
-        "Opportunity to shape the digital presence of a growing software security brand.",
+        "Top-tier compensation package ($160K–$195K/yr) with medical, dental, vision, and 401(k) match.",
+        "Dedicated AI compute & learning budget for tools and research.",
+        "Remote-first engineering culture focused on clean delivery over meetings.",
+        "Direct leadership voice in shaping modern enterprise data architectures.",
       ],
     },
     {
       slug: "career-4",
-      title: "Customer Support Executives",
+      title: "Senior IT Recruiter / Account Lead",
       type: "Full-time",
       location: "Remote",
-      vacancies: "2x Vacant",
-      salary: "$30.00/Year",
+      vacancies: "2x Openings",
+      salary: "$95K–$125K + Comm",
       intro:
-        "At DuvoTek, we are hiring empathetic, technically sharp Customer Support Executives to guide enterprise software teams through onboarding, assessment scheduling, and security tooling questions.",
+        "Join DuvoTek's internal talent organization as a Senior IT Recruiter & Account Lead, partnering directly with engineering VPs and CTOs to source, vet, and place top technology professionals.",
       responsibilities: [
-        "Serve as the primary point of contact for client inquiries, ensuring responsive, accurate, and thoughtful communication.",
-        "Triage technical support tickets and coordinate smoothly with DuvoTek security analysts and engineers.",
-        "Maintain detailed knowledge-base articles and client onboarding guides to streamline common workflows.",
-        "Gather customer feedback to inform product improvements and service quality metrics.",
+        "Manage full-cycle technical recruiting across software engineering, cloud, DevOps, data, and QA roles.",
+        "Run structured intake sessions with client hiring managers to clarify exact stack requirements and team dynamics.",
+        "Build deep passive candidate pipelines through GitHub, LinkedIn Recruiter, referrals, and DuvoTek's talent network.",
+        "Coordinate smoothly with DuvoTek's technical assessors to maintain high shortlist-to-hire conversion rates.",
       ],
       requirements: [
-        "Proven experience in B2B SaaS or technical customer support roles.",
-        "Strong written and verbal communication skills with a calm, problem-solving mindset.",
-        "Familiarity with modern web applications, ticketing platforms, and basic security concepts.",
-        "Comfort collaborating across time zones with distributed security teams.",
+        "4+ years of proven IT staffing agency or in-house technical recruiting experience.",
+        "Genuine fluency across software stacks, cloud tooling, and engineering seniority benchmarks.",
+        "Strong relationship-building habits with both C-level/VP stakeholders and senior engineers.",
+        "Data-driven discipline keeping ATS records, candidate follow-ups, and client SLAs spotless.",
       ],
       offers: [
-        "Competitive compensation package, including a comprehensive benefits plan.",
-        "Structured training in software security fundamentals and enterprise workflows.",
-        "A collaborative, supportive environment where customer advocacy drives every decision.",
-        "Clear growth paths into Customer Success, Operations, or Security Program Management.",
+        "Strong base salary ($95K–$125K) plus uncapped placement & account commission structure.",
+        "Access to DuvoTek's practicing engineering assessors so you win hiring manager trust fast.",
+        "Full remote autonomy, health benefits, and clear growth into Practice Director.",
+        "Supportive collaborative team that values long-term client relationships over transactional volume.",
       ],
     },
   ] as CareerOpening[],
@@ -562,254 +652,254 @@ export const careerData = {
 export const blogPosts: BlogPost[] = [
   {
     slug: "post-1",
-    title: "Secure Coding Demystified: Best Practices for Developers",
+    title: "Contract vs. Full-Time IT Staffing: Choosing the Right Hiring Mix",
     description:
-      "Build a strong reputation for security and reliability, fostering customer trust in your software solutions.",
+      "How engineering leaders balance permanent core teams with flexible contract staff augmentation to ship on schedule.",
     date: "17 Sep, 2025",
     author: "Alex Johnson",
     authorImage: authorImg1,
     image: blogImg1,
     intro:
-      "In the ever-evolving landscape of cybersecurity, proactive measures are paramount to protecting your software applications and safeguarding your digital assets. One foundational practice is embedding secure coding habits directly into everyday engineering workflows so vulnerabilities are prevented before code ever ships.",
-    sectionOneTitle: "Why Secure Coding Starts at Commit Time",
+      "Modern engineering organizations rarely rely on a single hiring model. Balancing core full-time headcount with specialized IT contractors lets CTOs respond to shifting product deadlines without inflating fixed overhead.",
+    sectionOneTitle: "When Staff Augmentation Outperforms Slow Requisitions",
     sectionOneBody:
-      "Secure coding is the discipline of writing software resilient to injection, broken access control, unsafe deserialization, and dependency drift. By combining strict input validation, least-privilege defaults, and automated static analysis inside CI pipelines, engineering teams dramatically shrink their attack surface without slowing down delivery.",
-    sectionTwoTitle: "Core Practices Every Engineering Team Should Adopt",
+      "Full-time recruiting cycles often stretch 60 to 90 days—too slow when a cloud migration, platform rewrite, or enterprise client rollout hits your sprint calendar. Bringing in vetted contract specialists lets internal architects stay focused on core IP while experienced engineers fill immediate skill gaps.",
+    sectionTwoTitle: "Building a Balanced IT Workforce Strategy",
     benefits: [
       {
-        title: "Early Threat Identification",
-        text: "By integrating static analysis and peer security reviews early in the SDLC, you catch vulnerabilities before they reach production, eliminating costly remediation cycles.",
+        title: "Faster Time-to-Productivity",
+        text: "Pre-vetted IT contractors onboard in days and bring ready-made production patterns for React, Python, Kubernetes, and cloud platforms.",
       },
       {
-        title: "Cost-Effective Security",
-        text: "Addressing flaws during active development is exponentially cheaper than patching live incidents or refactoring deeply coupled modules post-release.",
+        title: "Protected Budget Flexibility",
+        text: "Scale engineering capacity up during peak roadmap pushes and adjust smoothly once major launches stabilize.",
       },
       {
-        title: "Improved Security Posture",
-        text: "Consistent validation boundaries and parameterized queries eliminate entire classes of common CVEs across web APIs and microservices.",
+        title: "Try-Before-Hire Confidence",
+        text: "Contract-to-hire engagements let both your team and the engineer verify real collaboration fit before making a permanent offer.",
       },
       {
-        title: "Regulatory Compliance",
-        text: "Standards such as PCI DSS, HIPAA, SOC 2, and GDPR increasingly verify secure engineering controls and auditable code review workflows.",
+        title: "Specialized Surge Expertise",
+        text: "Bring in niche cloud security, SAP/ERP, or AI pipeline specialists strictly for the phases where deep specialization counts.",
       },
       {
-        title: "Collaboration and Knowledge Sharing",
-        text: "Shared secure-coding playbooks align developers, AppSec engineers, and operations teams around practical defense patterns.",
+        title: "Reduced Burnout for Core Staff",
+        text: "Prevent sprint overload and attrition among your permanent engineers by reinforcing high-pressure delivery queues early.",
       },
     ],
     closingParagraphs: [
-      "At DuvoTek, we help engineering teams turn secure coding from an annual checklist into an effortless daily habit. Our code audits and hands-on developer training equip your engineers to ship fast and stay resilient.",
-      "Ready to elevate your codebase? Contact DuvoTek today to schedule a comprehensive code review or custom developer training workshop.",
+      "At DuvoTek, we help technology leaders design hybrid workforce plans combining direct-hire foundations with agile contract staffing.",
+      "Planning your next hiring quarter? Connect with DuvoTek to benchmark contractor availability and rates across your core stack.",
     ],
   },
   {
     slug: "post-2",
-    title: "Threat Modeling: A Proactive Approach to Safeguarding Your Applications",
+    title: "How Structured Technical Vetting Cuts Time-to-Hire by 60%",
     description:
-      "Exploring the latest techniques for secure code analysis and vulnerability detection.",
+      "Why engineering-led candidate screening eliminates resume noise and boosts first-round interview pass rates.",
     date: "26 Sep, 2025",
     author: "Arlene McCoy",
     authorImage: authorImg2,
     image: blogImg2,
     intro:
-      "In the ever-evolving landscape of cybersecurity, proactive measures are paramount to protecting your software applications and safeguarding your digital assets. One such measure is threat modeling, a structured approach that identifies potential threats and vulnerabilities early in the software development lifecycle (SDLC).",
-    sectionOneTitle: "What is Threat Modeling?",
+      "Keyword-matched resumes are the biggest time sink in technical recruiting. When hiring managers review dozens of poorly screened profiles, senior engineers burn critical sprint hours running dead-end interviews.",
+    sectionOneTitle: "Replacing Resume Filtering With Engineering Calibration",
     sectionOneBody:
-      "Threat modeling is a systematic process that involves identifying threats, understanding their impact, and devising strategies to mitigate or eliminate those threats. This process involves analyzing the application's architecture, data flows, trust boundaries, and entry points to uncover potential attack vectors and vulnerabilities before implementation begins.",
-    sectionTwoTitle: "The Benefits of Threat Modeling",
+      "Effective technical vetting pairs recruiter domain discovery with hands-on evaluations conducted by practicing senior engineers. By testing live problem solving, system architecture trade-offs, and communication clarity upfront, teams interview three strong finalists instead of twenty mismatched applicants.",
+    sectionTwoTitle: "Benefits of a Structured Vetting Funnel",
     benefits: [
       {
-        title: "Early Threat Identification",
-        text: "By implementing threat modeling early in the SDLC, you can identify potential threats and vulnerabilities before they are introduced into the codebase, reducing the need for costly remediation efforts later.",
+        title: "Higher Offer Acceptance Rates",
+        text: "Streamlined two-step client interviews keep top passive candidates engaged before competing offers arrive.",
       },
       {
-        title: "Cost-Effective Security",
-        text: "Addressing security concerns during the design phase is generally more cost-effective than fixing vulnerabilities after deployment, as it minimizes extensive refactoring.",
+        title: "Protected Engineering Hours",
+        text: "Save senior developers up to 15 hours per hire by eliminating unproductive phone screens.",
       },
       {
-        title: "Improved Security Posture",
-        text: "Threat modeling helps you understand your application's attack surface, enabling you to prioritize and implement security controls effectively.",
+        title: "Objective Role Scorecards",
+        text: "Calibrate candidates against concrete architectural, testing, and collaboration benchmarks rather than buzzwords.",
       },
       {
-        title: "Regulatory Compliance",
-        text: "Many industry regulations and standards, such as PCI DSS, HIPAA, and GDPR, require organizations to demonstrate proactive security design measures.",
+        title: "Lower Early Attrition",
+        text: "Thorough technical and cultural alignment dramatically improves 12-month retention for direct hires and contractors alike.",
       },
       {
-        title: "Collaboration and Knowledge Sharing",
-        text: "The threat modeling process encourages collaboration between development, security, and operations teams, fostering a shared understanding of security risks.",
+        title: "Consistent Quality at Scale",
+        text: "Maintain the exact same engineering hiring bar whether onboarding one specialist or standing up an entire 12-person pod.",
       },
     ],
     closingParagraphs: [
-      "At DuvoTek, we understand the importance of proactive security measures like threat modeling. Our team of experts guides your engineers through architecture reviews so applications are designed securely from the ground up.",
-      "Embrace a proactive approach to software security and safeguard your applications with threat modeling. Contact DuvoTek today to learn more about our assessment and advisory services.",
+      "Every candidate presented by DuvoTek passes both domain screening and hands-on technical assessment tailored to your exact role.",
+      "Ready to stop sorting through noisy applicant queues? Partner with DuvoTek for interview-ready shortlists in 72 hours.",
     ],
   },
   {
     slug: "post-3",
-    title: "The Evolving Landscape of Software Security: Trends and Challenges",
+    title: "Scaling Distributed Engineering Teams Across Global Time Zones",
     description:
-      "Navigating modern cloud-native threat vectors, API sprawl, and automated security defense.",
+      "Practical playbooks for blending onshore, nearshore, and global IT talent without sacrificing collaboration.",
     date: "01 Oct, 2025",
     author: "Dianne Russell",
     authorImage: authorImg3,
     image: blogImg3,
     intro:
-      "Modern software architectures move faster than ever—spanning distributed microservices, third-party APIs, and ephemeral cloud infrastructure. As deployment velocity increases, security leaders must adapt defenses to match emerging attack patterns.",
-    sectionOneTitle: "Key Shifts Reshaping Application Security",
+      "Talent shortages in single metro hubs no longer constrain high-performing software organizations. Distributed IT staffing unlocks senior engineering depth across North America, Europe, Latin America, and APAC when backed by clean operating habits.",
+    sectionOneTitle: "Designing Overlap Windows That Actually Work",
     sectionOneBody:
-      "From automated credential stuffing against exposed APIs to AI-assisted reconnaissance, adversaries exploit blind spots between rapid product iterations. Building continuous verification into CI/CD pipelines and maintaining real-time visibility across runtime dependencies are no longer optional.",
-    sectionTwoTitle: "How Leading Teams Stay Ahead",
+      "Successful distributed teams don't scatter individuals across disconnected hours—they align pods around a minimum 4-to-5-hour daily overlap window for standups, architecture pairing, and pull-request reviews while using asynchronous specs to keep momentum continuous.",
+    sectionTwoTitle: "Keys to High-Output Global Tech Teams",
     benefits: [
       {
-        title: "Continuous Attack-Surface Mapping",
-        text: "Maintain an accurate inventory of public endpoints, internal APIs, and shadow integrations as infrastructure evolves.",
+        title: "Curated Time-Zone Alignment",
+        text: "Match nearshore and global engineers specifically to your core team's overlap hours for real-time pairing.",
       },
       {
-        title: "Shift-Left Guardrails",
-        text: "Embed lightweight SAST, secret scanning, and dependency checks directly into developer pull requests.",
+        title: "Clear Onboarding Runbooks",
+        text: "Document local dev setup, CI conventions, and product context so remote contractors ship PRs in week one.",
       },
       {
-        title: "Zero-Trust Service Boundaries",
-        text: "Enforce strong mTLS, scoped service tokens, and explicit authorization checks between every internal component.",
+        title: "Compliant Cross-Border Payroll",
+        text: "Eliminate international entity complexity with vetted local contracts, tax compliance, and timely payouts.",
       },
       {
-        title: "Automated Compliance Evidence",
-        text: "Capture security test results and sign-offs automatically to stay audit-ready year-round.",
+        title: "Unified Tooling & Ownership",
+        text: "Embed augmented engineers directly into your Slack, Jira, and GitHub workflows rather than siloing contractors.",
       },
       {
-        title: "Continuous Red-Team Validation",
-        text: "Pair automated scanning with periodic human-led penetration tests to uncover complex business-logic flaws.",
+        title: "Follow-the-Sun Support",
+        text: "Leverage geographically distributed SRE and IT operations specialists for true 24/7 production coverage.",
       },
     ],
     closingParagraphs: [
-      "At DuvoTek, our research and advisory teams track emerging exploitation techniques daily so your defenses evolve faster than the threat landscape.",
-      "Connect with DuvoTek to benchmark your current application security architecture against today's enterprise threat models.",
+      "DuvoTek sources and supports vetted engineers across major global tech hubs so your teams scale without geographic bottlenecks.",
+      "Talk with our workforce architects to design a reliable distributed staffing model tailored to your engineering culture.",
     ],
   },
   {
     slug: "post-4",
-    title: "Secure Software Supply Chain: Mitigating Risks and Ensuring Integrity.",
+    title: "Cloud Modernization Through Dedicated IT Staff Augmentation",
     description:
-      "This title promises to delve into the crucial topic of securing the software supply chain.",
+      "Closing the cloud, Kubernetes, and data architecture skills gap to deliver enterprise migrations on budget.",
     date: "09 Oct, 2025",
     author: "Theresa Webb",
     authorImage: authorImg4,
     image: blogImg4,
     intro:
-      "Every modern application relies heavily on open-source packages, container base images, and automated build pipelines. Protecting your software supply chain ensures that third-party dependencies and CI runners never become an unmonitored backdoor into production.",
-    sectionOneTitle: "Understanding Supply Chain Exposure",
+      "Migrating legacy monoliths to cloud-native AWS, Azure, or GCP architectures frequently stalls because internal teams lack specialized Kubernetes, Terraform, and cloud networking experience alongside daily feature delivery.",
+    sectionOneTitle: "Pairing Cloud Architects With Internal Teams",
     sectionOneBody:
-      "Attackers increasingly target build systems, package registries, and maintainer credentials rather than attacking hardened production endpoints directly. Signing artifacts, generating accurate SBOMs, and pinning immutable dependency hashes protect code provenance from developer workstation to cloud deployment.",
-    sectionTwoTitle: "Essential Supply Chain Controls",
+      "Rather than handing critical infrastructure over to an opaque external vendor that walks away with institutional knowledge, dedicated IT staff augmentation embeds seasoned cloud engineers directly alongside your developers—accelerating delivery while upskilling permanent staff.",
+    sectionTwoTitle: "Where Cloud Staffing Drives Immediate ROI",
     benefits: [
       {
-        title: "Software Bill of Materials (SBOM)",
-        text: "Generate and track machine-readable dependency inventories on every build to respond instantly to new CVEs.",
+        title: "Infrastructure-as-Code Standardization",
+        text: "Establish clean Terraform modules and automated environment provisioning across dev, staging, and prod.",
       },
       {
-        title: "Artifact Provenance & Signing",
-        text: "Cryptographically sign container images and release bundles so only verified build outputs can deploy.",
+        title: "Zero-Downtime Container Adoption",
+        text: "Accelerate EKS/AKS rollouts, service mesh tuning, and CI/CD container pipelines safely.",
       },
       {
-        title: "Locked Dependency Trees",
-        text: "Pin exact package hashes and mirror vetted dependencies through private registries to prevent typosquatting and tampering.",
+        title: "FinOps & Cost Optimization",
+        text: "Identify over-provisioned compute clusters and optimize database/storage tiers early in migration.",
       },
       {
-        title: "Hardened CI/CD Runners",
-        text: "Isolate build environments with ephemeral credentials and least-privilege secret access.",
+        title: "Built-In Knowledge Transfer",
+        text: "Internal engineers pair daily with augmented specialists, ensuring full operational ownership at project completion.",
       },
       {
-        title: "Vendor Security Verification",
-        text: "Audit third-party SDKs and integrations continuously before granting access to sensitive customer data.",
+        title: "Predictable Milestone Velocity",
+        text: "Keep legacy application maintenance moving forward while dedicated cloud talent builds the new platform.",
       },
     ],
     closingParagraphs: [
-      "DuvoTek helps engineering organizations audit their CI/CD pipelines, lock down dependency governance, and establish verifiable build integrity.",
-      "Protect every link in your software delivery pipeline—reach out to DuvoTek for a tailored supply-chain security review.",
+      "DuvoTek maintains a deep active bench of certified AWS, Azure, GCP, and DevOps specialists ready to deploy into your cloud initiatives.",
+      "Accelerate your infrastructure roadmap—reach out to DuvoTek for cloud staffing or managed DevOps pods.",
     ],
   },
   {
     slug: "post-5",
-    title: "DevSecOps in Practice: Embedding Security Into CI/CD",
+    title: "Retaining Top Software Talent in a Competitive Market",
     description:
-      "Streamlining automated vulnerability checks and developer-friendly guardrails across every release.",
+      "What actually keeps senior engineers engaged across contract extensions and permanent IT teams.",
     date: "24 Sep, 2025",
     author: "Theresa Webb",
     authorImage: authorImg5,
     image: blogImg5,
     intro:
-      "Security bottlenecks happen when reviews are treated as a late-stage gate right before launch. True DevSecOps integrates fast, actionable security telemetry directly into the tools developers already use every day.",
-    sectionOneTitle: "Bridging Velocity and Resilience",
+      "Landing an exceptional software engineer is only half the win—retaining them through critical product cycles protects institutional context and prevents expensive re-hiring delays.",
+    sectionOneTitle: "Beyond Base Compensation",
     sectionOneBody:
-      "When security feedback arrives inside the pull request within minutes—with clear remediation guidance and zero noisy false positives—engineers fix issues immediately while context is fresh. Security becomes a shared engineering standard rather than a deployment blocker.",
-    sectionTwoTitle: "Pillars of Effective DevSecOps",
+      "While competitive pay gets candidates to the table, senior engineers stay where technical debt is respected, goals are clear, and managers shield teams from chaotic priority churn. The same principle applies to long-term IT contractors: clarity, respect, and growth keep retention above 90%.",
+    sectionTwoTitle: "Proven Retention Habits for Tech Leaders",
     benefits: [
       {
-        title: "Fast Feedback Loops",
-        text: "Run incremental SAST and secret scans on every commit with sub-minute developer feedback.",
+        title: "Clear 30-60-90 Day Onboarding",
+        text: "Give new hires and contractors concrete architectural context and early shippable wins during their first month.",
       },
       {
-        title: "Infrastructure-as-Code Scanning",
-        text: "Catch misconfigured IAM roles, open buckets, and insecure network policies before Terraform plans apply.",
+        title: "Meaningful Technical Ownership",
+        text: "Empower senior engineers to influence design decisions and modern tooling choices rather than pure ticket execution.",
       },
       {
-        title: "Actionable Triage Rules",
-        text: "Prioritize reachable, high-severity vulnerabilities so developers focus on real risk instead of alert fatigue.",
+        title: "Consistent Feedback Loops",
+        text: "Hold structured 1:1 check-ins for both permanent staff and augmented talent to surface blockers early.",
       },
       {
-        title: "Golden Path Templates",
-        text: "Provide pre-hardened service templates with authentication, logging, and headers baked in by default.",
+        title: "Clean Path to Conversion",
+        text: "Offer high-performing contractors transparent opportunities for extensions or permanent conversion.",
       },
       {
-        title: "Shared Security Metrics",
-        text: "Track mean time to remediate alongside deployment frequency so engineering and security share clear goals.",
+        title: "Market-Aligned Compensation Reviews",
+        text: "Benchmark salaries and contract rates annually against live demand for scarce cloud, AI, and full-stack skills.",
       },
     ],
     closingParagraphs: [
-      "At DuvoTek, we partner with DevOps and platform teams to architect seamless security automation tailored to your stack.",
-      "Contact DuvoTek to streamline your CI/CD security posture without slowing down product releases.",
+      "At DuvoTek, our talent care doesn't stop on start day—we partner closely with managers and placed engineers to keep satisfaction high.",
+      "Contact DuvoTek for live compensation benchmarks and retention-focused IT staffing support.",
     ],
   },
   {
     slug: "post-6",
-    title: "Incident Response Preparedness: Strategies for Effective Cyber Resilience",
+    title: "When to Choose Managed IT Services vs. In-House Hiring",
     description:
-      "Building battle-tested detection, containment, and recovery playbooks before an incident hits.",
+      "A practical decision framework for CIOs weighing managed delivery squads against building permanent internal functions.",
     date: "07 Oct, 2025",
     author: "Esther Howard",
     authorImage: authorImg3,
     image: blogImg6,
     intro:
-      "Even with strong preventative controls, cyber resilience depends on how rapidly an organization detects anomalies, contains blast radius, and restores trusted operations. Preparation before an event defines recovery speed under pressure.",
-    sectionOneTitle: "What Separates Resilient Teams",
+      "Technology executives constantly decide which capabilities belong permanently in-house and which initiatives move faster through Managed IT Services or turnkey engineering squads.",
+    sectionOneTitle: "Separating Core Product Differentiators From Operational Load",
     sectionOneBody:
-      "Well-rehearsed incident response combines centralized telemetry, pre-defined escalation paths, isolated forensic workflows, and regular tabletop exercises. Clear ownership between engineering, security, legal, and communications removes guesswork during critical minutes.",
-    sectionTwoTitle: "Building an Effective Response Framework",
+      "If your permanent engineers spend half their week triaging infrastructure tickets, manual QA regressions, or legacy integration maintenance, product innovation slows to a crawl. Delegating defined IT operations or turnkey modernization streams to a managed DuvoTek squad restores focus to core product bets.",
+    sectionTwoTitle: "How Managed IT Complements In-House Teams",
     benefits: [
       {
-        title: "Centralized Observability",
-        text: "Correlate application audit logs, identity events, and cloud telemetry for rapid root-cause investigation.",
+        title: "24/7 Operational Coverage",
+        text: "Guarantee SLA-backed monitoring, incident triage, and cloud maintenance without pulling core developers onto overnight rotations.",
       },
       {
-        title: "Pre-Authorized Containment Actions",
-        text: "Define clear criteria and automation to revoke compromised tokens, rotate keys, and isolate affected workloads.",
+        title: "Predictable Cost Governance",
+        text: "Lock in clear monthly or milestone-based delivery scopes aligned with quarterly IT budgets.",
       },
       {
-        title: "Tabletop Simulations",
-        text: "Run realistic breach drills quarterly to stress-test runbooks and cross-team handoffs.",
+        title: "Immediate Full-Stack Capacity",
+        text: "Launch projects with an already-calibrated team of architect, developers, QA, and project lead from day one.",
       },
       {
-        title: "Verified Backup Recovery",
-        text: "Test immutable backups regularly to guarantee clean, predictable restoration targets.",
+        title: "Seamless Transition Options",
+        text: "Structured build-operate-transfer (BOT) paths let you bring operations in-house cleanly when ready.",
       },
       {
-        title: "Blameless Post-Incident Reviews",
-        text: "Turn every near-miss and drill into concrete architectural hardening items.",
+        title: "Unified Accountability",
+        text: "One delivery partner accountable for sprint velocity, quality metrics, and operational uptime.",
       },
     ],
     closingParagraphs: [
-      "At DuvoTek, we help teams design incident readiness playbooks, conduct realistic breach simulations, and harden detection pipelines.",
-      "Strengthen your cyber resilience today—reach out to DuvoTek to schedule an incident readiness assessment.",
+      "Whether you need one senior contractor or a full managed IT delivery pod, DuvoTek tailors the engagement model to your roadmap.",
+      "Schedule an IT workforce consultation with DuvoTek to map the right mix of staffing and managed services.",
     ],
   },
 ];
@@ -817,85 +907,85 @@ export const blogPosts: BlogPost[] = [
 export const termsData = {
   title: "Terms of Service",
   intro:
-    'Welcome to DuvoTek\'s website and online services. By accessing or using our website, services, or any of our digital offerings, you agree to be bound by these Terms of Service ("Terms"). Please read these Terms carefully before using our services.',
+    'Welcome to DuvoTek\'s website and services. By accessing or using our website, IT staffing solutions, or managed technology services, you agree to be bound by these Terms of Service ("Terms"). Please read these Terms carefully before engaging our services.',
   sections: [
     {
-      heading: "1. Services",
-      body: "DuvoTek provides comprehensive software security solutions, including but not limited to security assessments, secure software development training, and expert consulting services. Our services are designed to help organizations fortify their digital assets and mitigate potential security risks.",
+      heading: "1. Staffing & IT Services",
+      body: "DuvoTek provides information technology staffing, contract staff augmentation, direct-hire technical recruiting, and managed IT delivery services. Specific roles, statement-of-work deliverables, rates, and replacement guarantees are governed by each applicable Master Services Agreement (MSA) or Statement of Work (SOW).",
     },
     {
       heading: "2. Intellectual Property",
-      body: "All content, materials, and intellectual property rights associated with our services, website, and digital offerings are the exclusive property of DuvoTek or our licensors. You are granted a limited, non-exclusive, non-transferable license to access and use our services for your internal business purposes only.",
+      body: "All branding, content, methodologies, and materials on our website remain the exclusive property of DuvoTek or its licensors. Work product created specifically for clients during paid staffing or managed IT engagements is governed by the IP assignment clauses in the executed client agreement.",
     },
     {
-      heading: "3. User Responsibilities",
-      body: "You agree to use our services in compliance with all applicable laws and regulations. You are solely responsible for the security of your systems, data, and online activities. DuvoTek shall not be liable for any unauthorized access, data breaches, or security incidents resulting from your failure to implement appropriate security measures.",
+      heading: "3. Client & Candidate Responsibilities",
+      body: "Clients and candidates agree to provide accurate role specifications, employment credentials, and project information, and to comply with applicable labor, equal-opportunity, and workplace regulations across all engagements.",
     },
     {
       heading: "4. Confidentiality",
-      body: "DuvoTek respects the confidentiality of your information and adheres to strict non-disclosure agreements. We will not disclose or share any confidential information provided by you without your prior written consent, except as required by law or court order.",
+      body: "DuvoTek safeguards proprietary business plans, hiring forecasts, compensation terms, and candidate resumes under strict non-disclosure commitments and will not share confidential information with unauthorized third parties.",
     },
     {
       heading: "5. Limitations of Liability",
-      body: "DuvoTek's services are provided \"as is\" without any express or implied warranties. We shall not be liable for any indirect, incidental, or consequential damages arising from the use or inability to use our services, including but not limited to loss of data, revenue, or profits.",
+      body: "This website and general informational resources are provided \"as is\" without implied warranties. Liability governing active staffing placements or managed IT services is defined exclusively in the signed commercial agreement between DuvoTek and the client.",
     },
     {
       heading: "6. Indemnification",
-      body: "You agree to indemnify, defend, and hold DuvoTek harmless from and against any claims, liabilities, damages, or expenses arising from your use of our services or violation of these Terms.",
+      body: "You agree to indemnify and hold DuvoTek harmless against claims, damages, or expenses resulting from misuse of this website or breach of these Terms.",
     },
     {
       heading: "7. Governing Law",
-      body: "These Terms shall be governed by and construed in accordance with the laws of the State of California. Any disputes arising from these Terms shall be subject to the exclusive jurisdiction of the courts located in Santa Clara County, California.",
+      body: "These Terms shall be governed by and construed in accordance with the laws of the State of California, with disputes subject to the courts located in Santa Clara County, California, unless otherwise stated in an executed client MSA.",
     },
     {
       heading: "8. Modifications",
-      body: "DuvoTek reserves the right to modify or update these Terms at any time. The latest version of the Terms will be available on our website, and your continued use of our services after any modifications constitutes your acceptance of the updated Terms.",
+      body: "DuvoTek reserves the right to update these Terms periodically. Updated versions take effect when posted on this page, and continued use of the site constitutes acceptance of the revised Terms.",
     },
   ],
   supportEmail: "support@duvotek.com",
   closingNote:
-    "By using DuvoTek's services, you acknowledge that you have read, understood, and agreed to be bound by these Terms of Service.",
+    "By using DuvoTek's website or staffing services, you acknowledge that you have read and agreed to these Terms of Service.",
 };
 
 export const privacyData = {
   title: "Privacy Policy",
   intro:
-    "At DuvoTek, protecting your privacy and safeguarding your organization's information are central to our mission. This Privacy Policy explains how we collect, use, store, and protect information when you visit our website or engage our security services.",
+    "At DuvoTek, protecting the privacy of client hiring leaders, job seekers, and placed consultants is central to our operations. This Privacy Policy explains how we collect, use, store, and protect information across our IT staffing and technology services.",
   sections: [
     {
       heading: "1. Information We Collect",
-      body: "We collect information you voluntarily provide when contacting us, applying for roles, or requesting security assessments—such as your name, business email, phone number, company details, and project scope. We also collect minimal technical telemetry required for site reliability and abuse prevention.",
+      body: "We collect information you voluntarily submit when requesting IT talent, inquiring about managed IT services, or applying for open roles—including your name, business or personal email, phone number, resume/CV, portfolio links, and staffing scope—along with essential site reliability telemetry.",
     },
     {
       heading: "2. How We Use Information",
-      body: "DuvoTek uses collected information strictly to deliver requested security audits, training, and consulting services, respond to support or career inquiries, improve our platform security, and meet contractual or legal obligations.",
+      body: "DuvoTek uses collected information strictly to evaluate and match candidates with relevant IT opportunities, coordinate client staffing searches and managed IT engagements, respond to inquiries, and fulfill legal or payroll compliance obligations.",
     },
     {
-      heading: "3. Data Security & Encryption",
-      body: "All client submissions, assessment reports, and communications are protected using industry-standard encryption in transit and at rest, strict role-based access controls, and continuous security monitoring.",
+      heading: "3. Data Security & Access Controls",
+      body: "All resumes, client requisitions, and communications are protected with encryption in transit and at rest, role-based access controls, and strict internal data-handling policies.",
     },
     {
-      heading: "4. Confidentiality & NDAs",
-      body: "We treat all source code, architecture documentation, and vulnerability findings provided during client engagements under strict mutual non-disclosure obligations and never sell or rent your data to third parties.",
+      heading: "4. Candidate & Client Confidentiality",
+      body: "We never sell personal or candidate data, and we only share candidate profiles with prospective hiring teams with clear job-matching intent and consent.",
     },
     {
       heading: "5. Data Retention",
-      body: "We retain personal and engagement data only for as long as necessary to fulfill the purpose for which it was collected, support ongoing client engagements, or comply with applicable legal requirements.",
+      body: "We retain candidate, client, and engagement records only as long as necessary for active recruiting consideration, ongoing staffing support, or statutory compliance.",
     },
     {
-      heading: "6. Third-Party Services",
-      body: "Where we rely on vetted infrastructure or communication sub-processors to operate our website and services, those partners are bound by strict data processing agreements and equivalent security standards.",
+      heading: "6. Third-Party Processors",
+      body: "Trusted infrastructure, applicant-tracking, background-verification, and payroll partners used to deliver our services are bound by strict confidentiality and data processing agreements.",
     },
     {
       heading: "7. Your Privacy Rights",
-      body: "Depending on your jurisdiction, you may request access to, correction of, or deletion of your personal information held by DuvoTek at any time by contacting our privacy team.",
+      body: "Depending on your jurisdiction, you may request access to, updates to, or deletion of your personal profile or resume held by DuvoTek at any time by contacting our team.",
     },
     {
       heading: "8. Policy Updates",
-      body: "DuvoTek may update this Privacy Policy periodically to reflect evolving practices or regulatory standards. Any updates will be posted promptly on this page.",
+      body: "DuvoTek may update this Privacy Policy periodically to reflect evolving recruiting practices or regulations. Revisions will be posted directly on this page.",
     },
   ],
   supportEmail: "support@duvotek.com",
   closingNote:
-    "If you have any questions about how DuvoTek handles your data, please reach out to our security and privacy team.",
+    "If you have any questions about how DuvoTek handles candidate or client data, please reach out to our team.",
 };

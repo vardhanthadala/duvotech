@@ -11,10 +11,6 @@
     {
       "name": "Services",
       "url": "/services"
-    },
-    {
-      "name": "Resources",
-      "url": "/blog"
     }
   ],
   "footer_left": [
@@ -29,10 +25,6 @@
     {
       "name": "Services",
       "url": "/services"
-    },
-    {
-      "name": "Blog",
-      "url": "/blog"
     },
     {
       "name": "Contact",

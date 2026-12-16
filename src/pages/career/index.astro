@@ -44,12 +44,16 @@ import { careerData } from "@/data/siteData";
             careerData.stats.map((stat, idx) => (
               <div
                 class="sm:col-6 lg:col-4"
-                data-aos="fade-right-sm"
+                data-aos="fade-up-sm"
                 data-aos-delay={100 + idx * 100}
               >
-                <div class="border border-border rounded-lg p-8 h-full">
-                  <h3 class="text-4xl text-center pb-3">{stat.value}</h3>
-                  <p class="text-center text-text-light">{stat.label}</p>
+                <div class="border border-border rounded-xl bg-white px-8 py-10 h-full transition-colors duration-300 hover:bg-light/60 hover:border-text-dark/20">
+                  <h3 class="text-4xl font-medium text-center pb-3 text-text-dark">
+                    {stat.value}
+                  </h3>
+                  <p class="text-xs font-medium tracking-wider text-center text-text-light uppercase">
+                    {stat.label}
+                  </p>
                 </div>
               </div>
             ))
@@ -105,7 +109,7 @@ import { careerData } from "@/data/siteData";
     </div>
   </section>
 
-  <section class="pb-0 mx-5 section">
+  <section id="open-positions" class="pb-0 mx-5 section">
     <div class="container">
       <div class="mb-10 xl:mb-14">
         <h2

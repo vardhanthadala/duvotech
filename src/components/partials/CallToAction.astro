@@ -3,6 +3,20 @@ import { Image } from "astro:assets";
 import ctaImg1 from "@/assets/images/cta-img-1.webp";
 import ctaImg2 from "@/assets/images/cta-img-2.webp";
 import { ctaData } from "@/data/siteData";
+
+interface Props {
+  title?: string;
+  description?: string;
+  buttonLabel?: string;
+  buttonLink?: string;
+}
+
+const {
+  title = ctaData.title,
+  description = ctaData.description,
+  buttonLabel = ctaData.buttonLabel,
+  buttonLink = ctaData.buttonLink,
+} = Astro.props;
 ---
 
 <section class="mx-4 overflow-hidden section">
@@ -12,15 +26,15 @@ import { ctaData } from "@/data/siteData";
   >
     <div class="relative z-10">
       <h2 class="pb-4 text-center text-white" data-aos="fade-up-sm">
-        {ctaData.title}
+        {title}
       </h2>
       <div>
         <p data-aos="fade-up-sm" class="text-balance pb-8 text-center">
-          {ctaData.description}
+          {description}
         </p>
         <div data-aos="fade-up-sm" class="w-fit mx-auto block">
-          <a href={ctaData.buttonLink} class="z-10 btn btn-secondary">
-            {ctaData.buttonLabel}
+          <a href={buttonLink} class="z-10 btn btn-secondary">
+            {buttonLabel}
           </a>
         </div>
       </div>

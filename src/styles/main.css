@@ -49,6 +49,7 @@
 @layer base {
   html {
     font-size: var(--text-base-sm);
+    scroll-behavior: smooth;
   }
   @media (width >= 48rem) {
     html {
@@ -393,68 +394,23 @@
     translate: -50% -8px;
   }
 
-  @container style(--cobe-visible-sf) {
-    .globe-marker-label[data-marker="sf"] {
+  @container style(--cobe-visible-india) {
+    .globe-marker-label[data-marker="india"] {
       opacity: 1;
     }
   }
-  @container style(--cobe-visible-tokyo) {
-    .globe-marker-label[data-marker="tokyo"] {
+  @container style(--cobe-visible-usa) {
+    .globe-marker-label[data-marker="usa"] {
       opacity: 1;
     }
   }
-  @container style(--cobe-visible-sydney) {
-    .globe-marker-label[data-marker="sydney"] {
+  @container style(--cobe-visible-uk) {
+    .globe-marker-label[data-marker="uk"] {
       opacity: 1;
     }
   }
-  @container style(--cobe-visible-london) {
-    .globe-marker-label[data-marker="london"] {
-      opacity: 1;
-    }
-  }
-  @container style(--cobe-visible-new-york) {
-    .globe-marker-label[data-marker="new-york"] {
-      opacity: 1;
-    }
-  }
-  @container style(--cobe-visible-paris) {
-    .globe-marker-label[data-marker="paris"] {
-      opacity: 1;
-    }
-  }
-  @container style(--cobe-visible-berlin) {
-    .globe-marker-label[data-marker="berlin"] {
-      opacity: 1;
-    }
-  }
-  @container style(--cobe-visible-dubai) {
-    .globe-marker-label[data-marker="dubai"] {
-      opacity: 1;
-    }
-  }
-  @container style(--cobe-visible-singapore) {
-    .globe-marker-label[data-marker="singapore"] {
-      opacity: 1;
-    }
-  }
-  @container style(--cobe-visible-mumbai) {
-    .globe-marker-label[data-marker="mumbai"] {
-      opacity: 1;
-    }
-  }
-  @container style(--cobe-visible-sao-paulo) {
-    .globe-marker-label[data-marker="sao-paulo"] {
-      opacity: 1;
-    }
-  }
-  @container style(--cobe-visible-cairo) {
-    .globe-marker-label[data-marker="cairo"] {
-      opacity: 1;
-    }
-  }
-  @container style(--cobe-visible-toronto) {
-    .globe-marker-label[data-marker="toronto"] {
+  @container style(--cobe-visible-australia) {
+    .globe-marker-label[data-marker="australia"] {
       opacity: 1;
     }
   }
@@ -466,6 +422,42 @@
     to {
       transform: rotate(360deg);
     }
+  }
+
+  @keyframes diamond-pulse {
+    0%,
+    100% {
+      transform: scale(1) rotate(0deg);
+    }
+    50% {
+      transform: scale(1.1) rotate(45deg);
+    }
+  }
+
+  .service-icon,
+  .service-icon path,
+  .service-icon g {
+    transform-origin: center;
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      fill 0.35s ease;
+  }
+
+  .service-card:hover .service-icon[data-icon="service-1"] {
+    animation: spin 6s linear infinite;
+  }
+
+  .service-card:hover .service-icon[data-icon="service-2"] {
+    animation: spin 8s linear infinite reverse;
+  }
+
+  .service-card:hover .service-icon[data-icon="service-3"] {
+    animation: diamond-pulse 2.2s ease-in-out infinite;
+  }
+
+  .service-card:hover .service-icon path,
+  .service-card:hover .service-icon g {
+    fill: var(--color-secondary);
   }
 
   /* Rich prose content */
@@ -798,6 +790,7 @@ input#nav-toggle:checked + label #hide-button {
   bottom: -1px;
   left: 0;
 }
-.hover-border-effect:hover:after {
+.hover-border-effect:hover:after,
+.hover-border-effect.is-active:after {
   width: 40%;
 }

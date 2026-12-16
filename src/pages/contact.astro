@@ -1,116 +1,334 @@
 ---
 import Base from "@/layouts/Base.astro";
-import CallToAction from "@/components/partials/CallToAction.astro";
 ---
 
-<Base title="Contact" description="Get in touch with DuvoTek's software security experts.">
+<Base
+  title="Contact"
+  description="See how DuvoTek helps engineering teams hire pre-vetted IT talent faster."
+>
   <section class="section bg-light">
     <div class="container">
-      <h1 class="text-center" data-aos="fade-up-sm">Contact Us</h1>
-    </div>
-  </section>
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left: Headline, Intro & Checkmarks -->
+        <div class="lg:col-span-6 lg:pt-4" data-aos="fade-up-sm">
+          <h1 class="pb-5">
+            See how DuvoTek helps engineering teams scale with more speed.
+          </h1>
+          <p class="max-w-lg text-text leading-relaxed pb-8">
+            Connect with our technical recruiting team for pre-vetted contract
+            engineers, permanent direct hires, and dedicated hiring pods.
+          </p>
 
-  <section class="section pb-0">
-    <div class="container">
-      <div class="row justify-center">
-        <div class="lg:col-8">
-          <form id="contact-form" action="#" method="POST">
-            <div class="sm:flex justify-between gap-10">
-              <div
-                class="mb-6 w-full"
-                data-aos="fade-up-sm"
-                data-aos-delay="100"
-              >
-                <label for="name" class="form-label">Full Name</label>
-                <input
-                  id="name"
-                  name="name"
-                  class="form-input w-full bg-tertiary/5!"
-                  placeholder="Name"
-                  type="text"
-                  autocomplete="name"
-                  required
-                />
+          <ul class="space-y-4">
+            <li class="flex items-center gap-3 text-text-dark text-sm font-medium">
+              <span class="w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center shrink-0">
+                <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.5 6.5L5 9L9.5 3.5" />
+                </svg>
+              </span>
+              <span>Pre-vetted engineers screened live by senior practitioners</span>
+            </li>
+            <li class="flex items-center gap-3 text-text-dark text-sm font-medium">
+              <span class="w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center shrink-0">
+                <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.5 6.5L5 9L9.5 3.5" />
+                </svg>
+              </span>
+              <span>Curated shortlists delivered within 72 hours</span>
+            </li>
+            <li class="flex items-center gap-3 text-text-dark text-sm font-medium">
+              <span class="w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center shrink-0">
+                <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.5 6.5L5 9L9.5 3.5" />
+                </svg>
+              </span>
+              <span>Flexible contract, contract-to-hire, and direct-hire models</span>
+            </li>
+          </ul>
+
+          <div class="mt-10 pt-8 border-t border-border/80">
+            <p class="text-xs font-medium uppercase tracking-wider text-text-light mb-2">
+              Office Address
+            </p>
+            <p class="text-sm font-medium text-text-dark">
+              DuvoTek Technologies
+            </p>
+            <p class="text-sm text-text leading-relaxed pt-1">
+              Level 5, Mindspace Cyber Towers, HITEC City,<br />
+              Madhapur, Hyderabad, Telangana 500081, India
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: White Form Card -->
+        <div class="lg:col-span-6" data-aos="fade-up-sm" data-aos-delay="100">
+          <div class="bg-white border border-border rounded-2xl p-6 sm:p-8 shadow-xs">
+            <form id="contact-form" action="#" method="POST" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="firstName" class="form-label text-xs">
+                    First Name <span class="text-secondary">*</span>
+                  </label>
+                  <input
+                    id="firstName"
+                    name="firstName"
+                    class="form-input w-full bg-light!"
+                    placeholder="Enter your first name..."
+                    type="text"
+                    autocomplete="given-name"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label for="lastName" class="form-label text-xs">
+                    Last Name <span class="text-secondary">*</span>
+                  </label>
+                  <input
+                    id="lastName"
+                    name="lastName"
+                    class="form-input w-full bg-light!"
+                    placeholder="Enter your last name..."
+                    type="text"
+                    autocomplete="family-name"
+                    required
+                  />
+                </div>
               </div>
 
-              <div
-                class="mb-6 w-full"
-                data-aos="fade-up-sm"
-                data-aos-delay="150"
-              >
-                <label for="mobileNumber" class="form-label">
-                  Mobile Number
+              <div>
+                <label for="email" class="form-label text-xs">
+                  Email <span class="text-secondary">*</span>
                 </label>
                 <input
-                  id="mobileNumber"
-                  name="mobileNumber"
-                  class="form-input w-full bg-tertiary/5!"
-                  placeholder="Phone Number"
-                  type="text"
-                  autocomplete="tel"
+                  id="email"
+                  name="email"
+                  class="form-input w-full bg-light!"
+                  placeholder="Enter your work email..."
+                  type="email"
+                  autocomplete="email"
                   required
                 />
               </div>
-            </div>
 
-            <div class="mb-6" data-aos="fade-up-sm" data-aos-delay="200">
-              <label for="email" class="form-label">Email Address</label>
-              <input
-                id="email"
-                name="email"
-                class="form-input bg-tertiary/5!"
-                placeholder="Email"
-                type="email"
-                autocomplete="email"
-                required
-              />
-            </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="company" class="form-label text-xs">
+                    Company <span class="text-secondary">*</span>
+                  </label>
+                  <input
+                    id="company"
+                    name="company"
+                    class="form-input w-full bg-light!"
+                    placeholder="Enter your company..."
+                    type="text"
+                    autocomplete="organization"
+                    required
+                  />
+                </div>
 
-            <div class="mb-6" data-aos="fade-up-sm" data-aos-delay="250">
-              <label for="message" class="form-label">Messages</label>
-              <textarea
-                id="message"
-                name="message"
-                class="form-input bg-tertiary/5!"
-                placeholder="Type your message"
-                rows="3"
-              />
-            </div>
+                <div>
+                  <label for="hiringModelBtn" class="form-label text-xs">
+                    Hiring Need <span class="text-secondary">*</span>
+                  </label>
+                  <div class="relative" id="hiring-dropdown">
+                    <button
+                      type="button"
+                      id="hiringModelBtn"
+                      aria-haspopup="listbox"
+                      aria-expanded="false"
+                      class="form-input w-full bg-light! flex items-center justify-between text-left cursor-pointer"
+                    >
+                      <span id="hiringModelLabel" class="text-text-light">
+                        Select one...
+                      </span>
+                      <svg
+                        id="hiringModelChevron"
+                        class="w-4 h-4 text-text-light transition-transform duration-200 shrink-0"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M6 8l4 4 4-4" />
+                      </svg>
+                    </button>
+                    <input type="hidden" id="hiringModel" name="hiringModel" value="" required />
+                    <ul
+                      id="hiringModelMenu"
+                      role="listbox"
+                      class="hidden absolute z-20 left-0 right-0 mt-1.5 bg-white border border-border rounded-xl shadow-lg py-1.5 text-sm"
+                    >
+                      {
+                        [
+                          { value: "staff-augmentation", label: "IT Staff Augmentation" },
+                          { value: "direct-hire", label: "Direct Hire & Tech Search" },
+                          { value: "contract-to-hire", label: "Contract-to-Hire" },
+                          { value: "dedicated-pod", label: "Dedicated Hiring Pod" },
+                        ].map((opt) => (
+                          <li
+                            role="option"
+                            data-value={opt.value}
+                            data-label={opt.label}
+                            class="px-3.5 py-2 text-text-dark hover:bg-light cursor-pointer flex items-center justify-between transition-colors"
+                          >
+                            <span>{opt.label}</span>
+                            <svg
+                              class="w-3.5 h-3.5 text-primary opacity-0 check-icon"
+                              viewBox="0 0 12 12"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <path d="M2.5 6.5L5 9L9.5 3.5" />
+                            </svg>
+                          </li>
+                        ))
+                      }
+                    </ul>
+                  </div>
+                </div>
+              </div>
 
-            <button
-              type="submit"
-              class="btn btn-primary"
-              data-aos="fade-up-sm"
-              data-aos-delay="300"
-            >
-              Submit Now
-            </button>
+              <div>
+                <label for="companySize" class="form-label text-xs">
+                  Company size
+                </label>
+                <input
+                  id="companySize"
+                  name="companySize"
+                  class="form-input w-full bg-light!"
+                  placeholder="Enter your company size..."
+                  type="text"
+                />
+              </div>
 
-            <p
-              id="contact-status"
-              class="hidden mt-4 text-sm font-medium text-secondary"
-              role="status"
-            >
-              Thank you! Your inquiry has been received by the DuvoTek team.
-            </p>
-          </form>
+              <div>
+                <label for="message" class="form-label text-xs">
+                  What roles are you hiring for?
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  class="form-input w-full bg-light!"
+                  placeholder="Describe your hiring needs..."
+                  rows="3"
+                />
+              </div>
+
+              <div class="flex items-start gap-2.5 pt-1">
+                <input
+                  id="consent"
+                  name="consent"
+                  type="checkbox"
+                  class="mt-1 rounded border-border text-primary focus:ring-0"
+                  required
+                />
+                <label for="consent" class="text-xs text-text-light leading-relaxed">
+                  I agree to receive staffing communications from DuvoTek and have read the{" "}
+                  <a href="/privacy-policy" class="underline text-text-dark">Privacy Policy</a> and{" "}
+                  <a href="/terms-of-service" class="underline text-text-dark">Terms of Service</a>.
+                </label>
+              </div>
+
+              <div class="pt-2">
+                <button type="submit" class="btn btn-primary">
+                  Submit
+                </button>
+              </div>
+
+              <p
+                id="contact-status"
+                class="hidden text-sm font-medium text-text-dark bg-light border border-border rounded-lg px-4 py-3"
+                role="status"
+              >
+                Thank you. Your request has been received by our staffing team.
+              </p>
+            </form>
+          </div>
         </div>
       </div>
     </div>
   </section>
-
-  <CallToAction />
 </Base>
 
 <script>
-  document.addEventListener("astro:page-load", () => {
+  function initContactForm() {
     const form = document.getElementById("contact-form") as HTMLFormElement | null;
     const status = document.getElementById("contact-status");
-    if (!form || !status) return;
+
+    const dropdown = document.getElementById("hiring-dropdown");
+    const btn = document.getElementById("hiringModelBtn");
+    const menu = document.getElementById("hiringModelMenu");
+    const label = document.getElementById("hiringModelLabel");
+    const chevron = document.getElementById("hiringModelChevron");
+    const hidden = document.getElementById("hiringModel") as HTMLInputElement | null;
+
+    if (dropdown && btn && menu && label && chevron && hidden && dropdown.dataset.bound !== "true") {
+      dropdown.dataset.bound = "true";
+      const options = menu.querySelectorAll<HTMLLIElement>("[role='option']");
+
+      const closeMenu = () => {
+        menu.classList.add("hidden");
+        btn.setAttribute("aria-expanded", "false");
+        chevron.classList.remove("rotate-180");
+      };
+
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = !menu.classList.contains("hidden");
+        if (isOpen) {
+          closeMenu();
+        } else {
+          menu.classList.remove("hidden");
+          btn.setAttribute("aria-expanded", "true");
+          chevron.classList.add("rotate-180");
+        }
+      });
+
+      options.forEach((opt) => {
+        opt.addEventListener("click", () => {
+          hidden.value = opt.dataset.value || "";
+          label.textContent = opt.dataset.label || "Select one...";
+          label.classList.remove("text-text-light");
+          label.classList.add("text-text-dark");
+          options.forEach((o) => {
+            const check = o.querySelector(".check-icon");
+            if (check) check.classList.toggle("opacity-0", o !== opt);
+          });
+          closeMenu();
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!dropdown.contains(e.target as Node)) closeMenu();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMenu();
+      });
+    }
+
+    if (!form || !status || form.dataset.bound === "true") return;
+    form.dataset.bound = "true";
+
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       status.classList.remove("hidden");
       form.reset();
+      if (label && hidden) {
+        hidden.value = "";
+        label.textContent = "Select one...";
+        label.classList.add("text-text-light");
+        label.classList.remove("text-text-dark");
+      }
     });
-  });
+  }
+
+  initContactForm();
+  document.addEventListener("astro:page-load", initContactForm);
 </script>

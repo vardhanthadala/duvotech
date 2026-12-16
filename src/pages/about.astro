@@ -4,32 +4,69 @@ import Base from "@/layouts/Base.astro";
 import CallToAction from "@/components/partials/CallToAction.astro";
 import { markdownify } from "@/lib/utils/textConverter";
 import { aboutData, careerData } from "@/data/siteData";
+import aboutTeamBanner from "@/assets/images/about-team-banner.webp";
+import aboutStage1 from "@/assets/images/about-stage-1.webp";
+
+const { hero } = aboutData;
 ---
 
-<Base title="About" description={aboutData.hero.description}>
-  <!-- Hero -->
-  <section class="section bg-light">
+<Base title="About" description={hero.description}>
+  <!-- About Us Editorial Hero -->
+  <section class="section bg-light pb-14 lg:pb-20">
     <div class="container">
-      <div class="items-center justify-between row g-4 gy-5 xl:gy-0">
-        <div class="lg:col-5">
-          <h1
-            class="pb-4"
-            data-aos="fade-up-sm"
-            set:html={markdownify(aboutData.hero.title)}
-          />
-          <div data-aos="fade-up-sm" data-aos-delay="100">
-            <p class="pb-6">{aboutData.hero.description}</p>
-            <a href={aboutData.hero.button.link} class="btn btn-primary">
-              {aboutData.hero.button.label}
-            </a>
-          </div>
-        </div>
-        <div class="lg:col-6" data-aos="fade-left-sm" data-aos-delay="200">
+      <div class="max-w-4xl pb-12 lg:pb-16">
+        <p
+          class="text-sm font-medium text-text-light mb-4"
+          data-aos="fade-up-sm"
+        >
+          About DuvoTek
+        </p>
+        <h1
+          class="pb-6"
+          data-aos="fade-up-sm"
+          data-aos-delay="50"
+          set:html={markdownify(
+            "We're on a mission to **redefine how technology teams are built.**"
+          )}
+        />
+        <p
+          class="max-w-2xl text-text leading-relaxed"
+          data-aos="fade-up-sm"
+          data-aos-delay="100"
+        >
+          Since 2020, DuvoTek has rejected high-volume resume forwarding in favor
+          of engineering-led vetting—connecting organizations across India, the
+          USA, the UK, and Australia with software and cloud specialists who
+          deliver from week one.
+        </p>
+      </div>
+
+      <!-- Editorial Culture & Workspace Diptych -->
+      <div class="grid md:grid-cols-12 gap-4 lg:gap-6">
+        <div
+          class="md:col-span-8 overflow-hidden rounded-xl border border-border bg-white group"
+          data-aos="fade-up-sm"
+          data-aos-delay="150"
+        >
           <Image
-            src={aboutData.hero.image}
-            alt="About DuvoTek"
-            width={1024}
-            height={732}
+            src={aboutTeamBanner}
+            alt="DuvoTek global engineering and staffing team"
+            width={1440}
+            height={810}
+            class="w-full h-[260px] sm:h-[360px] lg:h-[420px] object-cover object-[50%_26%] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+          />
+        </div>
+        <div
+          class="md:col-span-4 overflow-hidden rounded-xl border border-border bg-white group"
+          data-aos="fade-up-sm"
+          data-aos-delay="220"
+        >
+          <Image
+            src={aboutStage1}
+            alt="Engineers collaborating inside a DuvoTek studio"
+            width={840}
+            height={680}
+            class="w-full h-[260px] sm:h-[360px] lg:h-[420px] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
           />
         </div>
       </div>
@@ -44,12 +81,16 @@ import { aboutData, careerData } from "@/data/siteData";
           aboutData.stats.map((stat, idx) => (
             <div
               class="sm:col-6 lg:col-4"
-              data-aos="fade-right-sm"
+              data-aos="fade-up-sm"
               data-aos-delay={50 + idx * 100}
             >
-              <div class="h-full p-8 border border-border rounded-lg">
-                <h2 class="pb-3 text-4xl text-center">{stat.value}</h2>
-                <p class="text-center text-text-light">{stat.label}</p>
+              <div class="h-full px-8 py-10 border border-border rounded-xl bg-white transition-colors duration-300 hover:bg-light/60 hover:border-text-dark/20">
+                <h2 class="pb-3 text-4xl font-medium text-center text-text-dark">
+                  {stat.value}
+                </h2>
+                <p class="text-xs font-medium tracking-wider text-center text-text-light uppercase">
+                  {stat.label}
+                </p>
               </div>
             </div>
           ))
@@ -115,6 +156,7 @@ import { aboutData, careerData } from "@/data/siteData";
   </section>
 
   <!-- Team Members -->
+  {/*
   <section class="pb-0 section">
     <div class="container">
       <div class="mb-10 xl:mb-14">
@@ -151,8 +193,10 @@ import { aboutData, careerData } from "@/data/siteData";
       </div>
     </div>
   </section>
+  */}
 
   <!-- Open Positions -->
+  {/*
   <section class="pb-0 mx-5 section">
     <div class="container">
       <div class="mb-10 xl:mb-14">
@@ -204,6 +248,7 @@ import { aboutData, careerData } from "@/data/siteData";
       </div>
     </div>
   </section>
+  */}
 
   <CallToAction />
 </Base>

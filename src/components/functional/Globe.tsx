@@ -2,26 +2,17 @@ import createGlobe from "cobe";
 import React, { useEffect, useRef } from "react";
 import { useSpring } from "react-spring";
 
-interface CityMarker {
+interface CountryMarker {
   id: string;
   label: string;
   location: [number, number];
 }
 
-const CITY_MARKERS: CityMarker[] = [
-  { id: "sf", label: "San Francisco", location: [37.78, -122.44] },
-  { id: "tokyo", label: "Tokyo", location: [35.68, 139.65] },
-  { id: "sydney", label: "Sydney", location: [-33.87, 151.21] },
-  { id: "london", label: "London", location: [51.51, -0.13] },
-  { id: "new-york", label: "New York", location: [40.71, -74.01] },
-  { id: "paris", label: "Paris", location: [48.85, 2.35] },
-  { id: "berlin", label: "Berlin", location: [52.52, 13.4] },
-  { id: "dubai", label: "Dubai", location: [25.2, 55.27] },
-  { id: "singapore", label: "Singapore", location: [1.35, 103.82] },
-  { id: "mumbai", label: "Mumbai", location: [19.08, 72.88] },
-  { id: "sao-paulo", label: "São Paulo", location: [-23.55, -46.63] },
-  { id: "cairo", label: "Cairo", location: [30.04, 31.24] },
-  { id: "toronto", label: "Toronto", location: [43.65, -79.38] },
+const COUNTRY_MARKERS: CountryMarker[] = [
+  { id: "india", label: "India", location: [20.59, 78.96] },
+  { id: "usa", label: "USA", location: [39.83, -98.58] },
+  { id: "uk", label: "UK", location: [54.0, -2.0] },
+  { id: "australia", label: "Australia", location: [-25.27, 133.77] },
 ];
 
 const Globe: React.FC = () => {
@@ -70,7 +61,7 @@ const Globe: React.FC = () => {
       glowColor: [1, 1, 1],
       offset: [0, 0],
       scale: 1,
-      markers: CITY_MARKERS.map((m) => ({
+      markers: COUNTRY_MARKERS.map((m) => ({
         location: m.location,
         size: 0.03,
         id: m.id,
@@ -157,7 +148,7 @@ const Globe: React.FC = () => {
         />
       </div>
 
-      {CITY_MARKERS.map((marker) => (
+      {COUNTRY_MARKERS.map((marker) => (
         <span
           key={marker.id}
           data-marker={marker.id}
